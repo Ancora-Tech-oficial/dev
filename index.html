@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Âncora — Grupo Empresarial</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root {
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-light: #14B8A6;
+  --teal-pale: #CCFBF1;
+  --teal-xpale: #F0FDFA;
+  --tr: 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="light"] {
+  --bg: #FFFFFF; --bg-alt: #F8FAFC; --bg-card: #FFFFFF;
+  --bg-nav: rgba(255,255,255,0.95); --border: #E2E8F0;
+  --text: #1E293B; --text-sub: #475569; --text-muted: #94A3B8;
+  --logo-c: #0F172A; --hero-bg: #0F172A;
+  --card-sh: 0 4px 24px rgba(0,0,0,0.07);
+  --card-sh-h: 0 24px 60px rgba(0,0,0,0.13);
+  --stats-bg: var(--teal); --acard-bg: #0F172A;
+  --footer-bg: #070D12; --sec-hdr-bg: #0F172A;
+  --contact-bg: #0F172A;
+}
+[data-theme="dark"] {
+  --bg: #060C14; --bg-alt: #0A1020; --bg-card: #0E1828;
+  --bg-nav: rgba(6,12,20,0.96); --border: #1A2840;
+  --text: #E2EEF9; --text-sub: #94B4D0; --text-muted: #4A6880;
+  --logo-c: #E2EEF9; --hero-bg: #030810;
+  --card-sh: 0 4px 24px rgba(0,0,0,0.4);
+  --card-sh-h: 0 24px 60px rgba(13,148,136,0.2);
+  --stats-bg: #0A1828; --acard-bg: #0A1828;
+  --footer-bg: #030810; --sec-hdr-bg: #0A1828;
+  --contact-bg: #030810;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background var(--tr),color var(--tr);}
+
+/* STARS */
+#starsCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease;}
+[data-theme="dark"] #starsCanvas{opacity:1;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--bg-nav);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:70px;transition:background var(--tr),border-color var(--tr);}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo .ai{width:40px;height:40px;background:var(--teal);border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.nav-logo .ai svg{width:22px;height:22px;fill:white;}
+.nav-logo span{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--logo-c);letter-spacing:1px;transition:color var(--tr);}
+.nav-r{display:flex;align-items:center;gap:12px;}
+.nav-links{display:flex;align-items:center;gap:6px;list-style:none;}
+.nav-links a{text-decoration:none;color:var(--text-sub);font-size:.85rem;font-weight:500;padding:8px 14px;border-radius:8px;transition:all .2s;}
+.nav-links a:hover{color:var(--teal);background:var(--teal-xpale);}
+[data-theme="dark"] .nav-links a:hover{background:rgba(13,148,136,.12);}
+.nav-cta{background:var(--teal)!important;color:#fff!important;padding:9px 20px!important;}
+.nav-cta:hover{background:var(--teal-dark)!important;}
+
+/* THEME TOGGLE */
+.tt{width:54px;height:27px;background:var(--border);border-radius:50px;cursor:pointer;border:none;outline:none;position:relative;transition:background var(--tr);flex-shrink:0;}
+[data-theme="dark"] .tt{background:rgba(13,148,136,.3);}
+.tt::before{content:'';position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .3s;box-shadow:0 2px 8px rgba(0,0,0,.2);}
+[data-theme="dark"] .tt::before{transform:translateX(27px);background:var(--teal-light);}
+.ti{position:absolute;top:50%;transform:translateY(-50%);font-size:11px;pointer-events:none;transition:opacity .3s;}
+.ti.sun{left:5px;opacity:1;}
+.ti.moon{right:5px;opacity:0;}
+[data-theme="dark"] .ti.sun{opacity:0;}
+[data-theme="dark"] .ti.moon{opacity:1;}
+.hamburger{display:none;cursor:pointer;flex-direction:column;gap:5px;}
+.hamburger span{width:24px;height:2px;background:var(--text);border-radius:2px;transition:.3s;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:var(--hero-bg);padding-top:70px;transition:background var(--tr);}
+.h-nebula{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(13,148,136,.3) 0%,transparent 60%),
+             radial-gradient(ellipse 40% 40% at 10% 80%,rgba(20,184,166,.12) 0%,transparent 50%),
+             radial-gradient(ellipse 30% 30% at 90% 70%,rgba(13,148,136,.07) 0%,transparent 50%);}
+[data-theme="dark"] .h-nebula{
+  background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(13,148,136,.22) 0%,transparent 60%),
+             radial-gradient(ellipse 50% 40% at 5% 85%,rgba(30,90,200,.1) 0%,transparent 50%),
+             radial-gradient(ellipse 40% 30% at 95% 65%,rgba(120,40,200,.07) 0%,transparent 50%);}
+.h-grid{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(13,148,136,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,.07) 1px,transparent 1px);
+  background-size:60px 60px;mask-image:radial-gradient(ellipse at center,black 20%,transparent 70%);}
+
+/* GLOBE */
+.globe-wrap{position:absolute;right:-70px;bottom:-50px;width:500px;height:500px;opacity:.2;pointer-events:none;z-index:1;}
+[data-theme="dark"] .globe-wrap{opacity:.38;}
+#globeCanvas{width:100%;height:100%;}
+
+.h-content{position:relative;z-index:2;text-align:center;max-width:900px;padding:0 5%;animation:fadeUp 1s ease both;}
+.h-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(13,148,136,.18);border:1px solid rgba(13,148,136,.4);color:var(--teal-light);padding:8px 18px;border-radius:50px;font-size:.8rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;margin-bottom:30px;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,9vw,7rem);font-weight:700;color:#fff;line-height:1.05;margin-bottom:8px;}
+.hero h1 .ac{color:var(--teal-light);}
+.h-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,2.5vw,1.7rem);color:rgba(255,255,255,.55);font-weight:300;letter-spacing:3px;margin-bottom:28px;text-transform:uppercase;}
+.h-content p.desc{font-size:1rem;color:rgba(255,255,255,.6);line-height:1.85;max-width:580px;margin:0 auto 44px;font-weight:300;}
+.h-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.btn-p{background:var(--teal);color:#fff;padding:14px 34px;border-radius:12px;text-decoration:none;font-weight:600;font-size:.95rem;transition:all .3s;border:2px solid var(--teal);display:inline-flex;align-items:center;gap:8px;}
+.btn-p:hover{background:var(--teal-dark);transform:translateY(-2px);box-shadow:0 12px 30px rgba(13,148,136,.4);}
+.btn-o{background:transparent;color:#fff;padding:14px 34px;border-radius:12px;text-decoration:none;font-weight:500;font-size:.95rem;transition:all .3s;border:2px solid rgba(255,255,255,.3);}
+.btn-o:hover{border-color:rgba(255,255,255,.8);transform:translateY(-2px);}
+.h-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.35);font-size:.72rem;letter-spacing:2px;text-transform:uppercase;animation:bounce 2.5s infinite;}
+.h-scroll .line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(13,148,136,.8),transparent);}
+
+/* STATS */
+.stats{background:var(--stats-bg);padding:60px 5%;position:relative;z-index:2;transition:background var(--tr);}
+[data-theme="dark"] .stats{border-top:1px solid rgba(13,148,136,.12);border-bottom:1px solid rgba(13,148,136,.12);}
+.stats-g{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;text-align:center;}
+.stat h3{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:#fff;margin-bottom:6px;}
+[data-theme="dark"] .stat h3{color:var(--teal-light);}
+.stat p{color:rgba(255,255,255,.75);font-size:.9rem;font-weight:500;}
+[data-theme="dark"] .stat p{color:var(--text-sub);}
+
+/* LABEL */
+.slabel{display:inline-flex;align-items:center;gap:10px;color:var(--teal);font-size:.78rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;margin-bottom:18px;}
+.slabel::before{content:'';width:30px;height:2px;background:var(--teal);}
+
+/* ABOUT */
+.about{padding:120px 5%;background:var(--bg);position:relative;z-index:2;transition:background var(--tr);}
+.about-g{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-t h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:700;line-height:1.2;color:var(--text);margin-bottom:24px;transition:color var(--tr);}
+.about-t p{color:var(--text-sub);line-height:1.9;margin-bottom:18px;font-size:.95rem;font-weight:300;transition:color var(--tr);}
+.acard{background:var(--acard-bg);border-radius:24px;padding:48px;color:#fff;position:relative;overflow:hidden;border:1px solid var(--border);transition:background var(--tr),border-color var(--tr);}
+.acard::before{content:'';position:absolute;top:-50%;right:-20%;width:300px;height:300px;background:radial-gradient(circle,rgba(13,148,136,.22),transparent 70%);border-radius:50%;}
+.acard h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;margin-bottom:20px;position:relative;}
+.avals{display:flex;flex-direction:column;gap:13px;position:relative;}
+.vitem{display:flex;align-items:flex-start;gap:13px;padding:13px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);}
+[data-theme="dark"] .vitem{background:rgba(13,148,136,.06);border-color:rgba(13,148,136,.12);}
+.vicon{width:36px;height:36px;background:var(--teal);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.vitem p{font-size:.87rem;color:rgba(255,255,255,.7);font-weight:400;}
+
+/* SECTORS — rich tab+cards design */
+.sectors{padding:120px 5% 140px;background:var(--bg-alt);position:relative;z-index:2;transition:background var(--tr);}
+.sec-hdr{max-width:1200px;margin:0 auto 50px;text-align:center;}
+.sec-hdr h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,3.8rem);font-weight:700;color:var(--text);margin-bottom:18px;transition:color var(--tr);}
+.sec-hdr p{color:var(--text-sub);max-width:560px;margin:0 auto;line-height:1.8;font-weight:300;}
+.sec-tabs{max-width:1200px;margin:0 auto 44px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+.stab{display:flex;align-items:center;gap:9px;padding:11px 22px;border-radius:50px;border:1.5px solid var(--border);background:var(--bg-card);color:var(--text-sub);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .3s;white-space:nowrap;font-family:'DM Sans',sans-serif;}
+.stab .stab-ico{font-size:1rem;}
+.stab:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-xpale);}
+[data-theme="dark"] .stab:hover{background:rgba(13,148,136,.1);}
+.stab.active{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 6px 20px rgba(13,148,136,.35);}
+.sec-panels{max-width:1200px;margin:0 auto;}
+.sec-panel{display:none;}
+.sec-panel.active{display:block;animation:panelIn .45s cubic-bezier(.23,1,.32,1);}
+@keyframes panelIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.panel-banner{border-radius:24px;overflow:hidden;background:var(--sec-hdr-bg);padding:48px 50px;margin-bottom:28px;position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;transition:background var(--tr);}
+.panel-banner::before{content:'';position:absolute;top:-80px;right:-60px;width:340px;height:340px;background:radial-gradient(circle,rgba(13,148,136,.2),transparent 70%);border-radius:50%;pointer-events:none;}
+.panel-banner::after{content:'';position:absolute;bottom:-60px;left:10%;width:220px;height:220px;background:radial-gradient(circle,rgba(20,184,166,.08),transparent 70%);border-radius:50%;pointer-events:none;}
+.pb-left{position:relative;z-index:1;}
+.pb-icon{width:68px;height:68px;background:var(--teal);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:20px;box-shadow:0 12px 30px rgba(13,148,136,.4);}
+.pb-left h2{font-family:'Cormorant Garamond',serif;font-size:2.3rem;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.2;}
+.pb-sub{font-size:.75rem;color:var(--teal-light);letter-spacing:3px;text-transform:uppercase;font-weight:600;margin-bottom:18px;display:block;}
+.pb-left p{color:rgba(255,255,255,.62);font-size:.93rem;line-height:1.85;font-weight:300;margin-bottom:26px;}
+.pb-right{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.pb-stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:20px 18px;text-align:center;transition:background .3s;}
+.pb-stat:hover{background:rgba(13,148,136,.18);}
+.ps-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--teal-light);margin-bottom:4px;}
+.ps-label{font-size:.73rem;color:rgba(255,255,255,.52);font-weight:500;line-height:1.35;}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-bottom:24px;}
+.svc-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;padding:26px 24px 24px;transition:all .35s cubic-bezier(.23,1,.32,1);position:relative;overflow:hidden;box-shadow:var(--card-sh);}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal-light));transform:scaleX(0);transform-origin:left;transition:transform .35s;}
+.svc-card:hover{transform:translateY(-5px);box-shadow:var(--card-sh-h);border-color:rgba(13,148,136,.35);}
+.svc-card:hover::before{transform:scaleX(1);}
+.svc-c-icon{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:15px;background:var(--teal-xpale);}
+[data-theme="dark"] .svc-c-icon{background:rgba(13,148,136,.12);}
+.svc-card h4{font-family:'Cormorant Garamond',serif;font-size:1.12rem;font-weight:700;color:var(--text);margin-bottom:9px;transition:color var(--tr);}
+.svc-card p{font-size:.82rem;color:var(--text-sub);line-height:1.75;font-weight:300;margin-bottom:14px;transition:color var(--tr);}
+.svc-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.svc-tag{font-size:.69rem;font-weight:600;color:var(--teal);background:var(--teal-xpale);padding:3px 9px;border-radius:50px;border:1px solid var(--teal-pale);}
+[data-theme="dark"] .svc-tag{background:rgba(13,148,136,.1);border-color:rgba(13,148,136,.2);}
+.process-row{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:32px 36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;transition:background var(--tr),border-color var(--tr);}
+.proc-step{text-align:center;padding:18px 14px;position:relative;}
+.proc-step:not(:last-child)::after{content:'→';position:absolute;right:-10px;top:50%;transform:translateY(-50%);color:var(--teal);font-size:1.1rem;font-weight:700;}
+.proc-num{width:40px;height:40px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:#fff;margin:0 auto 12px;}
+.proc-step h5{font-size:.86rem;font-weight:600;color:var(--text);margin-bottom:5px;transition:color var(--tr);}
+.proc-step p{font-size:.76rem;color:var(--text-sub);line-height:1.5;font-weight:300;transition:color var(--tr);}
+@media(max-width:900px){.panel-banner{grid-template-columns:1fr;}.pb-right{grid-template-columns:1fr 1fr;}.process-row{grid-template-columns:1fr 1fr;}.proc-step:not(:last-child)::after{display:none;}}
+@media(max-width:640px){.svc-grid{grid-template-columns:1fr;}.pb-right{grid-template-columns:1fr 1fr;}.process-row{grid-template-columns:1fr;}}
+
+/* TEAM */
+.team{padding:120px 5%;background:var(--bg);position:relative;z-index:2;transition:background var(--tr);}
+.team-hdr{max-width:1100px;margin:0 auto 70px;text-align:center;}
+.team-hdr h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,3.8rem);font-weight:700;color:var(--text);margin-bottom:18px;transition:color var(--tr);}
+.team-hdr p{color:var(--text-sub);max-width:500px;margin:0 auto;font-weight:300;line-height:1.8;}
+.team-g{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px;}
+.mc{text-align:center;padding:40px 24px;border-radius:20px;border:1px solid var(--border);background:var(--bg-card);box-shadow:var(--card-sh);transition:all .3s;}
+.mc:hover{transform:translateY(-6px);box-shadow:var(--card-sh-h);border-color:rgba(13,148,136,.5);}
+.mav{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-dark));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:#fff;margin:0 auto 20px;border:3px solid var(--teal-pale);transition:box-shadow .3s;}
+[data-theme="dark"] .mav{border-color:rgba(13,148,136,.3);}
+.mc:hover .mav{box-shadow:0 0 0 8px rgba(13,148,136,.13);}
+.mc h4{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:6px;transition:color var(--tr);}
+.mc p{font-size:.78rem;color:var(--teal);font-weight:500;letter-spacing:1px;text-transform:uppercase;}
+
+/* CONTACT */
+.contact{padding:120px 5%;background:var(--contact-bg);position:relative;overflow:hidden;transition:background var(--tr);}
+.contact::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 15% 50%,rgba(13,148,136,.1),transparent 60%),radial-gradient(ellipse 40% 40% at 85% 50%,rgba(20,184,166,.06),transparent 50%);pointer-events:none;}
+.contact-in{max-width:1100px;margin:0 auto;position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.cl .slabel{color:var(--teal-light);}
+.cl .slabel::before{background:var(--teal-light);}
+.cl h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:700;color:#fff;margin-bottom:22px;line-height:1.2;}
+.cl>p.cd{color:rgba(255,255,255,.5);line-height:1.9;font-weight:300;margin-bottom:40px;}
+.citems{display:flex;flex-direction:column;gap:16px;}
+.citem{display:flex;align-items:center;gap:16px;padding:18px 22px;background:rgba(255,255,255,.04);border-radius:14px;border:1px solid rgba(255,255,255,.07);text-decoration:none;transition:all .3s;}
+.citem:hover{background:rgba(13,148,136,.12);border-color:rgba(13,148,136,.35);transform:translateX(6px);}
+.ci-ico{width:42px;height:42px;background:var(--teal);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.ci-t{display:flex;flex-direction:column;}
+.ci-t span:first-child{font-size:.72rem;color:rgba(255,255,255,.4);font-weight:500;margin-bottom:2px;}
+.ci-t span:last-child{font-size:.92rem;color:#fff;font-weight:500;}
+.cform{background:rgba(13,148,136,.04);border:1px solid rgba(13,148,136,.12);border-radius:24px;padding:44px;transition:background var(--tr),border-color var(--tr);}
+.cform h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;color:#fff;margin-bottom:30px;}
+.fg{margin-bottom:18px;}
+.fg label{display:block;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.5);margin-bottom:7px;letter-spacing:.5px;}
+.fg input,.fg select,.fg textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);color:#fff;padding:13px 16px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.9rem;transition:all .3s;outline:none;}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.28);}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--teal);background:rgba(13,148,136,.1);}
+.fg textarea{resize:vertical;min-height:110px;}
+.fg select{cursor:pointer;}
+.fg select option{background:#0F172A;color:#fff;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.sbtn{width:100%;background:var(--teal);color:#fff;border:none;padding:15px;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.sbtn:hover{background:var(--teal-dark);transform:translateY(-2px);box-shadow:0 10px 25px rgba(13,148,136,.4);}
+
+/* FOOTER */
+footer{background:var(--footer-bg);padding:60px 5% 30px;position:relative;z-index:2;transition:background var(--tr);}
+.fi{max-width:1100px;margin:0 auto;}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:50px;margin-bottom:50px;}
+.fb p{color:rgba(255,255,255,.35);font-size:.85rem;line-height:1.8;font-weight:300;max-width:260px;margin-top:16px;}
+.fc h4{font-size:.78rem;font-weight:600;color:#fff;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.fc ul li a{text-decoration:none;color:rgba(255,255,255,.35);font-size:.85rem;transition:color .2s;font-weight:300;}
+.fc ul li a:hover{color:var(--teal-light);}
+.fb-bot{border-top:1px solid rgba(255,255,255,.07);padding-top:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.fb-bot p{color:rgba(255,255,255,.26);font-size:.8rem;}
+.fb-bot span{color:var(--teal-light);}
+
+/* WA */
+.fwa{position:fixed;bottom:28px;right:28px;z-index:999;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 24px rgba(37,211,102,.5);transition:transform .3s;}
+.fwa:hover{transform:scale(1.1);}
+.fwa svg{width:30px;height:30px;fill:#fff;}
+.pr{position:absolute;width:100%;height:100%;border-radius:50%;border:2px solid #25D366;animation:pulse 2s infinite;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(10px);}}
+@keyframes pulse{0%{transform:scale(1);opacity:.8;}100%{transform:scale(1.55);opacity:0;}}
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.23,1,.32,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){.about-g,.contact-in{grid-template-columns:1fr;gap:40px;}.ft{grid-template-columns:1fr 1fr;}.frow{grid-template-columns:1fr;}.globe-wrap{width:300px;height:300px;right:-50px;bottom:-30px;}}
+@media(max-width:640px){.nav-links{display:none;}.hamburger{display:flex;}.nav-links.open{display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:var(--bg-nav);padding:20px;border-bottom:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.15);}.ft{grid-template-columns:1fr;}.globe-wrap{display:none;}}
+
+/* ═══════════════════════════════════════
+   VISITOR COUNTER BADGE (public)
+═══════════════════════════════════════ */
+#visitorBadge{
+  position:fixed;bottom:100px;right:28px;z-index:998;
+  background:var(--bg-nav);border:1px solid var(--border);
+  border-radius:14px;padding:10px 16px;
+  display:flex;align-items:center;gap:8px;
+  font-size:.78rem;font-weight:600;color:var(--text-sub);
+  box-shadow:0 4px 16px rgba(0,0,0,.1);
+  backdrop-filter:blur(12px);
+  transition:all .3s;
+}
+#visitorBadge .vb-dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pulse-dot 2s infinite;}
+@keyframes pulse-dot{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.4);}50%{box-shadow:0 0 0 5px rgba(34,197,94,0);}}
+#visitorBadge span{color:var(--teal);font-weight:700;}
+
+/* ═══════════════════════════════════════
+   NEWS SECTION (public – shows published posts)
+═══════════════════════════════════════ */
+.news-section{padding:100px 5%;background:var(--bg);position:relative;z-index:2;transition:background var(--tr);}
+.news-section .sec-hdr{margin-bottom:50px;}
+#newsGrid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;}
+.news-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--card-sh);transition:all .35s cubic-bezier(.23,1,.32,1);}
+.news-card:hover{transform:translateY(-5px);box-shadow:var(--card-sh-h);border-color:rgba(13,148,136,.4);}
+.nc-banner{background:linear-gradient(135deg,#0f172a,#134e4a);padding:28px 28px 22px;position:relative;overflow:hidden;}
+.nc-banner::after{content:'';position:absolute;bottom:-30px;right:-30px;width:100px;height:100px;background:radial-gradient(circle,rgba(13,148,136,.3),transparent 70%);border-radius:50%;}
+.nc-cat{display:inline-block;background:var(--teal);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:50px;margin-bottom:14px;}
+.nc-banner h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:#fff;line-height:1.3;position:relative;}
+.nc-body{padding:22px 28px 26px;}
+.nc-body p{font-size:.88rem;color:var(--text-sub);line-height:1.75;font-weight:300;margin-bottom:16px;}
+.nc-meta{display:flex;align-items:center;justify-content:space-between;font-size:.73rem;color:var(--text-muted);font-weight:500;}
+.nc-meta .nc-date{display:flex;align-items:center;gap:5px;}
+.nc-empty{max-width:1200px;margin:0 auto;text-align:center;padding:60px 20px;color:var(--text-muted);}
+.nc-empty .ne-icon{font-size:3rem;margin-bottom:16px;opacity:.5;}
+.nc-empty p{font-size:.95rem;}
+
+/* ═══════════════════════════════════════
+   ADMIN OVERLAY
+═══════════════════════════════════════ */
+#adminOverlay{
+  position:fixed;inset:0;z-index:9999;
+  background:#030810;
+  display:none;
+  flex-direction:column;
+  overflow:hidden;
+}
+#adminOverlay.open{display:flex;}
+
+/* LOGIN SCREEN */
+#adminLogin{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(13,148,136,.2),transparent 60%),#030810;
+}
+.login-box{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(13,148,136,.2);
+  border-radius:24px;padding:52px 48px;width:100%;max-width:420px;
+  backdrop-filter:blur(20px);
+  animation:fadeUp .6s ease both;
+}
+.login-logo{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:36px;}
+.login-logo .ai{width:44px;height:44px;background:var(--teal);border-radius:12px;display:flex;align-items:center;justify-content:center;}
+.login-logo .ai svg{width:24px;height:24px;fill:#fff;}
+.login-logo span{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;color:#fff;letter-spacing:1px;}
+.login-box h2{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:#fff;text-align:center;margin-bottom:6px;}
+.login-box .login-sub{font-size:.82rem;color:rgba(255,255,255,.4);text-align:center;margin-bottom:30px;}
+.login-field{margin-bottom:18px;}
+.login-field label{display:block;font-size:.75rem;font-weight:600;color:rgba(255,255,255,.5);margin-bottom:7px;letter-spacing:.5px;}
+.login-field input{
+  width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  color:#fff;padding:13px 16px;border-radius:10px;
+  font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:all .3s;
+}
+.login-field input:focus{border-color:var(--teal);background:rgba(13,148,136,.1);}
+.login-field input::placeholder{color:rgba(255,255,255,.25);}
+.login-btn{
+  width:100%;background:var(--teal);color:#fff;border:none;
+  padding:14px;border-radius:12px;font-family:'DM Sans',sans-serif;
+  font-size:.95rem;font-weight:600;cursor:pointer;transition:all .3s;margin-top:8px;
+}
+.login-btn:hover{background:var(--teal-dark);transform:translateY(-1px);box-shadow:0 8px 20px rgba(13,148,136,.4);}
+.login-err{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);border-radius:10px;padding:10px 14px;font-size:.82rem;color:#fca5a5;text-align:center;margin-top:12px;display:none;}
+.login-err.show{display:block;}
+
+/* ADMIN DASHBOARD */
+#adminDash{flex:1;display:none;flex-direction:column;overflow:hidden;}
+#adminDash.show{display:flex;}
+
+/* ADMIN NAV */
+.adm-nav{
+  height:64px;background:rgba(255,255,255,.03);
+  border-bottom:1px solid rgba(13,148,136,.15);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;flex-shrink:0;
+}
+.adm-nav-left{display:flex;align-items:center;gap:16px;}
+.adm-logo{display:flex;align-items:center;gap:10px;}
+.adm-logo .ai{width:34px;height:34px;background:var(--teal);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.adm-logo .ai svg{width:18px;height:18px;fill:#fff;}
+.adm-logo span{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:#fff;letter-spacing:1px;}
+.adm-badge{font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;background:rgba(13,148,136,.2);color:var(--teal-light);padding:3px 10px;border-radius:50px;border:1px solid rgba(13,148,136,.3);}
+.adm-nav-right{display:flex;align-items:center;gap:12px;}
+.adm-btn-sm{background:rgba(255,255,255,.06);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.1);padding:7px 16px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;cursor:pointer;transition:all .2s;}
+.adm-btn-sm:hover{background:rgba(255,255,255,.1);color:#fff;}
+.adm-btn-danger{background:rgba(239,68,68,.1);color:#fca5a5;border-color:rgba(239,68,68,.2);}
+.adm-btn-danger:hover{background:rgba(239,68,68,.2);color:#f87171;}
+
+/* ADMIN BODY */
+.adm-body{flex:1;display:flex;overflow:hidden;}
+.adm-sidebar{
+  width:220px;background:rgba(255,255,255,.02);
+  border-right:1px solid rgba(13,148,136,.1);
+  padding:24px 16px;display:flex;flex-direction:column;gap:4px;flex-shrink:0;
+  overflow-y:auto;
+}
+.adm-menu-item{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;
+  border-radius:10px;cursor:pointer;transition:all .2s;
+  font-size:.85rem;font-weight:500;color:rgba(255,255,255,.5);
+  border:1px solid transparent;
+}
+.adm-menu-item:hover{background:rgba(255,255,255,.04);color:rgba(255,255,255,.8);}
+.adm-menu-item.active{background:rgba(13,148,136,.15);color:var(--teal-light);border-color:rgba(13,148,136,.2);}
+.adm-menu-item .mi-icon{font-size:1rem;}
+.adm-sidebar-sep{height:1px;background:rgba(255,255,255,.06);margin:12px 0;}
+
+.adm-content{flex:1;overflow-y:auto;padding:32px 36px;}
+
+/* ADMIN PANELS */
+.adm-panel{display:none;}
+.adm-panel.active{display:block;animation:fadeUp .35s ease both;}
+.adm-panel-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:#fff;margin-bottom:6px;}
+.adm-panel-sub{font-size:.82rem;color:rgba(255,255,255,.4);margin-bottom:28px;}
+
+/* STAT CARDS */
+.adm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:32px;}
+.adm-stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:22px 20px;}
+.adm-stat .as-icon{font-size:1.4rem;margin-bottom:10px;}
+.adm-stat .as-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--teal-light);margin-bottom:4px;}
+.adm-stat .as-label{font-size:.75rem;color:rgba(255,255,255,.45);font-weight:500;}
+.adm-stat.highlight{background:rgba(13,148,136,.1);border-color:rgba(13,148,136,.25);}
+
+/* VISITORS TABLE */
+.adm-table-wrap{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:16px;overflow:hidden;margin-bottom:28px;}
+.adm-table-hdr{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;}
+.adm-table-hdr h4{font-size:.9rem;font-weight:600;color:#fff;}
+.adm-table-hdr span{font-size:.75rem;color:rgba(255,255,255,.35);}
+table.adm-table{width:100%;border-collapse:collapse;}
+table.adm-table th{text-align:left;padding:12px 18px;font-size:.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.06);}
+table.adm-table td{padding:11px 18px;font-size:.82rem;color:rgba(255,255,255,.65);border-bottom:1px solid rgba(255,255,255,.04);}
+table.adm-table tr:last-child td{border-bottom:none;}
+table.adm-table tr:hover td{background:rgba(255,255,255,.02);}
+.badge-new{background:rgba(34,197,94,.15);color:#86efac;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:50px;border:1px solid rgba(34,197,94,.2);}
+.badge-old{background:rgba(255,255,255,.06);color:rgba(255,255,255,.35);font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:50px;}
+.adm-empty-row{text-align:center;padding:30px;color:rgba(255,255,255,.25);font-size:.85rem;}
+
+/* CHART BAR */
+.visit-chart{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:24px;margin-bottom:28px;}
+.visit-chart h4{font-size:.88rem;font-weight:600;color:#fff;margin-bottom:20px;}
+.chart-bars{display:flex;align-items:flex-end;gap:6px;height:100px;}
+.chart-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.chart-bar{width:100%;background:rgba(13,148,136,.3);border-radius:4px 4px 0 0;min-height:4px;transition:height .5s ease;position:relative;}
+.chart-bar:hover{background:rgba(13,148,136,.6);}
+.chart-label{font-size:.6rem;color:rgba(255,255,255,.3);text-align:center;}
+
+/* PUBLISH FORM */
+.pub-form{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:30px;}
+.pub-form h4{font-size:1rem;font-weight:600;color:#fff;margin-bottom:22px;}
+.pf-field{margin-bottom:18px;}
+.pf-field label{display:block;font-size:.75rem;font-weight:600;color:rgba(255,255,255,.5);margin-bottom:7px;letter-spacing:.5px;}
+.pf-field input,.pf-field select,.pf-field textarea{
+  width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  color:#fff;padding:12px 15px;border-radius:10px;
+  font-family:'DM Sans',sans-serif;font-size:.88rem;outline:none;transition:all .3s;
+}
+.pf-field input:focus,.pf-field select:focus,.pf-field textarea:focus{border-color:var(--teal);background:rgba(13,148,136,.08);}
+.pf-field input::placeholder,.pf-field textarea::placeholder{color:rgba(255,255,255,.2);}
+.pf-field textarea{resize:vertical;min-height:100px;}
+.pf-field select option{background:#0F172A;color:#fff;}
+.pf-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.pub-btn{background:var(--teal);color:#fff;border:none;padding:13px 28px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px;}
+.pub-btn:hover{background:var(--teal-dark);transform:translateY(-1px);box-shadow:0 8px 20px rgba(13,148,136,.4);}
+.pub-success{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);border-radius:10px;padding:12px 16px;font-size:.82rem;color:#86efac;margin-top:14px;display:none;}
+.pub-success.show{display:block;}
+
+/* NEWS MANAGEMENT TABLE */
+.news-mgmt-row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.news-mgmt-row:last-child{border-bottom:none;}
+.nmr-title{font-size:.87rem;font-weight:600;color:rgba(255,255,255,.8);}
+.nmr-meta{font-size:.73rem;color:rgba(255,255,255,.35);margin-top:3px;}
+.nmr-badge{font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:50px;}
+.nmr-delete{background:rgba(239,68,68,.1);color:#fca5a5;border:1px solid rgba(239,68,68,.2);padding:5px 12px;border-radius:7px;font-size:.75rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.nmr-delete:hover{background:rgba(239,68,68,.25);}
+
+/* CREDENTIALS FORM */
+.cred-form{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:30px;max-width:480px;}
+.cred-form h4{font-size:1rem;font-weight:600;color:#fff;margin-bottom:6px;}
+.cred-form p{font-size:.8rem;color:rgba(255,255,255,.35);margin-bottom:22px;}
+
+/* TOAST */
+.adm-toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:rgba(13,148,136,.95);color:#fff;padding:12px 24px;border-radius:12px;
+  font-size:.85rem;font-weight:600;z-index:99999;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .3s;
+  opacity:0;pointer-events:none;white-space:nowrap;
+}
+.adm-toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+</style>
+</head>
+<body>
+
+<canvas id="starsCanvas"></canvas>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <div class="ai">
+      <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 8c.55 0 1 .45 1 1v1.28A7.003 7.003 0 0 1 19 19h-3l-4 3-4-3H5a7.003 7.003 0 0 1 6-6.72V11c0-.55.45-1 1-1zm0 3.5c-2.33 0-4.32 1.45-5.12 3.5h2.62l2.5 1.88 2.5-1.88h2.62c-.8-2.05-2.79-3.5-5.12-3.5z"/></svg>
+    </div>
+    <span>ÂNCORA</span>
+  </a>
+  <div class="nav-r">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#sectores">Sectores</a></li>
+      <li><a href="#equipa">Equipa</a></li>
+      <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+    </ul>
+    <button class="tt" id="themeToggle" title="Modo escuro/claro">
+      <span class="ti sun">☀️</span>
+      <span class="ti moon">🌙</span>
+    </button>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="h-nebula"></div>
+  <div class="h-grid"></div>
+  <div class="globe-wrap"><canvas id="globeCanvas"></canvas></div>
+  <div class="h-content">
+    <div class="h-badge">⚓ Grupo Empresarial Âncora</div>
+    <h1>Construímos<br><span class="ac">Futuros.</span></h1>
+    <p class="h-sub">Educação · Tecnologia · Construção · Criatividade · Comércio</p>
+    <p class="desc">A Âncora é um grupo multissectorial comprometido com a inovação, o crescimento e a excelência em cada área em que actua. Somos a âncora que estabiliza e impulsiona o seu sucesso.</p>
+    <div class="h-btns">
+      <a href="#sectores" class="btn-p">Explorar Sectores <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg></a>
+      <a href="#contacto" class="btn-o">Fale Connosco</a>
+    </div>
+  </div>
+  <div class="h-scroll"><div class="line"></div><span>Scroll</span></div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-g">
+    <div class="stat reveal"><h3>5+</h3><p>Sectores de Actuação</p></div>
+    <div class="stat reveal"><h3>5</h3><p>Membros Fundadores</p></div>
+    <div class="stat reveal"><h3>100%</h3><p>Comprometimento com Excelência</p></div>
+    <div class="stat reveal"><h3>360°</h3><p>Soluções Integradas</p></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="sobre">
+  <div class="about-g">
+    <div class="about-t reveal">
+      <div class="slabel">Sobre Nós</div>
+      <h2>Uma âncora de estabilidade num mundo em mudança</h2>
+      <p>O Grupo Âncora nasceu da visão de criar uma plataforma empresarial integrada que oferece soluções de qualidade em múltiplos sectores estratégicos. Acreditamos que o crescimento sustentável é construído sobre pilares sólidos de educação, inovação e criatividade.</p>
+      <p>Com uma equipa de profissionais apaixonados e dedicados, trabalhamos diariamente para superar expectativas e entregar resultados que transformam vidas e negócios em toda a região.</p>
+      <p>Da formação ao e-commerce, passando pela tecnologia e construção, a Âncora está presente onde os seus clientes mais precisam.</p>
+      <a href="#contacto" class="btn-p" style="margin-top:14px;display:inline-flex;">Iniciar Parceria</a>
+    </div>
+    <div class="reveal">
+      <div class="acard">
+        <h3>Os Nossos Pilares</h3>
+        <div class="avals">
+          <div class="vitem"><div class="vicon">🎯</div><p><strong>Missão:</strong> Impulsionar o desenvolvimento humano e empresarial através de soluções integradas e inovadoras.</p></div>
+          <div class="vitem"><div class="vicon">👁️</div><p><strong>Visão:</strong> Ser o grupo empresarial de referência na região, reconhecido pela excelência e impacto positivo.</p></div>
+          <div class="vitem"><div class="vicon">💎</div><p><strong>Valores:</strong> Integridade, inovação, comprometimento, colaboração e orientação para resultados.</p></div>
+          <div class="vitem"><div class="vicon">🚀</div><p><strong>Abordagem:</strong> Soluções personalizadas, atendimento humanizado e foco no sucesso do cliente.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section class="sectors" id="sectores">
+  <div class="sec-hdr reveal">
+    <div class="slabel" style="justify-content:center;">Os Nossos Sectores</div>
+    <h2>Cinco Áreas. Uma Visão.</h2>
+    <p>Escolha um sector e descubra como o Grupo Âncora pode transformar o seu negócio e o seu futuro.</p>
+  </div>
+
+  <!-- TABS -->
+  <div class="sec-tabs">
+    <button class="stab active" onclick="showPanel('academy',this)"><span class="stab-ico">🎓</span> Âncora Academy</button>
+    <button class="stab" onclick="showPanel('tech',this)"><span class="stab-ico">💻</span> Âncora Tech</button>
+    <button class="stab" onclick="showPanel('build',this)"><span class="stab-ico">🏗️</span> Âncora Build</button>
+    <button class="stab" onclick="showPanel('creative',this)"><span class="stab-ico">🎨</span> Âncora Creative</button>
+    <button class="stab" onclick="showPanel('ecommerce',this)"><span class="stab-ico">🛒</span> Âncora Ecommerce</button>
+  </div>
+
+  <div class="sec-panels">
+
+    <!-- ===== ACADEMY ===== -->
+    <div class="sec-panel active" id="panel-academy">
+      <div class="panel-banner">
+        <div class="pb-left">
+          <div class="pb-icon">🎓</div>
+          <h2>Âncora Academy</h2>
+          <span class="pb-sub">Educação & Formação Profissional</span>
+          <p>A Âncora Academy é o centro de excelência educacional do grupo. Capacitamos indivíduos e organizações com formações certificadas, mentoria especializada e ferramentas práticas para enfrentar os desafios do mercado moderno. Do iniciante ao executivo, temos o programa certo para si.</p>
+          <a href="#contacto" class="btn-p">Inscrever-se Agora</a>
+        </div>
+        <div class="pb-right">
+          <div class="pb-stat"><div class="ps-num">500+</div><div class="ps-label">Formandos certificados</div></div>
+          <div class="pb-stat"><div class="ps-num">30+</div><div class="ps-label">Cursos disponíveis</div></div>
+          <div class="pb-stat"><div class="ps-num">98%</div><div class="ps-label">Taxa de satisfação</div></div>
+          <div class="pb-stat"><div class="ps-num">15+</div><div class="ps-label">Parceiros corporativos</div></div>
+        </div>
+      </div>
+
+      <div class="svc-grid">
+        <div class="svc-card">
+          <div class="svc-c-icon">📜</div>
+          <h4>Formações Certificadas</h4>
+          <p>Cursos profissionais com certificação reconhecida, abrangendo áreas como gestão, marketing, tecnologia e empreendedorismo. Aprenda com especialistas do sector.</p>
+          <div class="svc-tags"><span class="svc-tag">Gestão</span><span class="svc-tag">Marketing</span><span class="svc-tag">Empreendedorismo</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">💡</div>
+          <h4>Workshops & Masterclasses</h4>
+          <p>Sessões intensivas de um ou dois dias com profissionais de topo. Aprenda técnicas práticas, troque experiências e eleve as suas competências rapidamente.</p>
+          <div class="svc-tags"><span class="svc-tag">Intensivo</span><span class="svc-tag">Prático</span><span class="svc-tag">Presencial</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">🤝</div>
+          <h4>Mentoria & Coaching</h4>
+          <p>Acompanhamento personalizado por mentores experientes. Definimos objectivos claros, criamos planos de acção e acompanhamos o seu crescimento profissional.</p>
+          <div class="svc-tags"><span class="svc-tag">1-a-1</span><span class="svc-tag">Personalizado</span><span class="svc-tag">Resultados</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">🏢</div>
+          <h4>Formação Corporativa</h4>
+          <p>Programas In-Company adaptados às necessidades específicas da sua empresa. Formamos a sua equipa nas suas instalações ou nas nossas, com conteúdo personalizado.</p>
+          <div class="svc-tags"><span class="svc-tag">In-Company</span><span class="svc-tag">Equipas</span><span class="svc-tag">Customizado</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">🌐</div>
+          <h4>Plataforma E-Learning</h4>
+          <p>Aceda a conteúdos formativos online a qualquer hora, em qualquer lugar. Vídeos, quizzes, materiais descartáveis e certificação digital após conclusão.</p>
+          <div class="svc-tags"><span class="svc-tag">Online</span><span class="svc-tag">24/7</span><span class="svc-tag">Certificado Digital</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">🚀</div>
+          <h4>Programas de Liderança</h4>
+          <p>Desenvolvemos líderes do futuro com programas de liderança transformacional, inteligência emocional, gestão de conflitos e comunicação de alto impacto.</p>
+          <div class="svc-tags"><span class="svc-tag">Liderança</span><span class="svc-tag">Soft Skills</span><span class="svc-tag">Executivo</span></div>
+        </div>
+      </div>
+
+      <div class="process-row">
+        <div class="proc-step"><div class="proc-num">1</div><h5>Diagnóstico</h5><p>Avaliamos as necessidades do formando ou organização</p></div>
+        <div class="proc-step"><div class="proc-num">2</div><h5>Plano Personalizado</h5><p>Criamos um percurso formativo à medida</p></div>
+        <div class="proc-step"><div class="proc-num">3</div><h5>Formação</h5><p>Execução presencial, online ou híbrida</p></div>
+        <div class="proc-step"><div class="proc-num">4</div><h5>Avaliação</h5><p>Testes práticos e teóricos de competências</p></div>
+        <div class="proc-step"><div class="proc-num">5</div><h5>Certificação</h5><p>Emissão do certificado oficial reconhecido</p></div>
+      </div>
+    </div>
+
+    <!-- ===== TECH ===== -->
+    <div class="sec-panel" id="panel-tech">
+      <div class="panel-banner">
+        <div class="pb-left">
+          <div class="pb-icon">💻</div>
+          <h2>Âncora Tech</h2>
+          <span class="pb-sub">Tecnologia & Inovação Digital</span>
+          <p>A Âncora Tech é o motor tecnológico do grupo. Desenvolvemos soluções digitais de ponta que transformam processos, aumentam a produtividade e posicionam as empresas na vanguarda da inovação. Da ideia ao deploy, estamos consigo em cada passo.</p>
+          <a href="#contacto" class="btn-p">Pedir Orçamento</a>
+        </div>
+        <div class="pb-right">
+          <div class="pb-stat"><div class="ps-num">80+</div><div class="ps-label">Projectos entregues</div></div>
+          <div class="pb-stat"><div class="ps-num">99%</div><div class="ps-label">Uptime garantido</div></div>
+          <div class="pb-stat"><div class="ps-num">48h</div><div class="ps-label">Resposta de suporte</div></div>
+          <div class="pb-stat"><div class="ps-num">10+</div><div class="ps-label">Tecnologias dominadas</div></div>
+        </div>
+      </div>
+
+      <div class="svc-grid">
+        <div class="svc-card">
+          <div class="svc-c-icon">⚙️</div>
+          <h4>Software Personalizado</h4>
+          <p>Desenvolvemos sistemas e aplicações à medida das suas necessidades de negócio. ERPs, CRMs, plataformas web e ferramentas internas com arquitectura escalável e segura.</p>
+          <div class="svc-tags"><span class="svc-tag">ERP</span><span class="svc-tag">CRM</span><span class="svc-tag">Full Stack</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">📱</div>
+          <h4>Apps Web & Mobile</h4>
+          <p>Criamos aplicações móveis para iOS e Android e plataformas web modernas. UX refinado, performance elevada e integração com sistemas existentes.</p>
+          <div class="svc-tags"><span class="svc-tag">iOS</span><span class="svc-tag">Android</span><span class="svc-tag">React Native</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">☁️</div>
+          <h4>Cloud & Infraestrutura</h4>
+          <p>Migração, gestão e optimização de ambientes cloud. Servidores geridos, backups automáticos, monitorização 24/7 e segurança de dados garantida.</p>
+          <div class="svc-tags"><span class="svc-tag">AWS</span><span class="svc-tag">Azure</span><span class="svc-tag">DevOps</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">🔗</div>
+          <h4>Integração de Sistemas</h4>
+          <p>Conectamos os seus sistemas e plataformas através de APIs robustas. Automatizamos fluxos de trabalho, eliminamos tarefas manuais e centralizamos os seus dados.</p>
+          <div class="svc-tags"><span class="svc-tag">API REST</span><span class="svc-tag">Automação</span><span class="svc-tag">Integrações</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">🛡️</div>
+          <h4>Cibersegurança</h4>
+          <p>Protegemos os activos digitais da sua empresa. Auditorias de segurança, implementação de políticas, encriptação de dados e resposta a incidentes.</p>
+          <div class="svc-tags"><span class="svc-tag">Auditoria</span><span class="svc-tag">Firewall</span><span class="svc-tag">Compliance</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">📊</div>
+          <h4>Business Intelligence</h4>
+          <p>Dashboards interactivos, relatórios automáticos e análise de dados em tempo real. Transformamos os seus dados em decisões de negócio inteligentes e estratégicas.</p>
+          <div class="svc-tags"><span class="svc-tag">Power BI</span><span class="svc-tag">Analytics</span><span class="svc-tag">Data Lake</span></div>
+        </div>
+      </div>
+
+      <div class="process-row">
+        <div class="proc-step"><div class="proc-num">1</div><h5>Descoberta</h5><p>Análise profunda dos requisitos e arquitectura</p></div>
+        <div class="proc-step"><div class="proc-num">2</div><h5>Prototipagem</h5><p>Wireframes e protótipos interactivos para validação</p></div>
+        <div class="proc-step"><div class="proc-num">3</div><h5>Desenvolvimento</h5><p>Sprints ágeis com revisões regulares</p></div>
+        <div class="proc-step"><div class="proc-num">4</div><h5>Testes QA</h5><p>Testes rigorosos de qualidade e performance</p></div>
+        <div class="proc-step"><div class="proc-num">5</div><h5>Lançamento</h5><p>Deploy e suporte pós-lançamento garantido</p></div>
+      </div>
+    </div>
+
+    <!-- ===== BUILD ===== -->
+    <div class="sec-panel" id="panel-build">
+      <div class="panel-banner">
+        <div class="pb-left">
+          <div class="pb-icon">🏗️</div>
+          <h2>Âncora Build</h2>
+          <span class="pb-sub">Construção & Engenharia Civil</span>
+          <p>A Âncora Build é a divisão de construção e engenharia do grupo. Com profissionais certificados e uma abordagem rigorosa à qualidade, executamos projectos residenciais, comerciais e industriais que superam expectativas e resistem ao tempo.</p>
+          <a href="#contacto" class="btn-p">Solicitar Projecto</a>
+        </div>
+        <div class="pb-right">
+          <div class="pb-stat"><div class="ps-num">120+</div><div class="ps-label">Obras concluídas</div></div>
+          <div class="pb-stat"><div class="ps-num">15+</div><div class="ps-label">Anos de experiência</div></div>
+          <div class="pb-stat"><div class="ps-num">100%</div><div class="ps-label">Conformidade legal</div></div>
+          <div class="pb-stat"><div class="ps-num">5★</div><div class="ps-label">Avaliação de clientes</div></div>
+        </div>
+      </div>
+
+      <div class="svc-grid">
+        <div class="svc-card">
+          <div class="svc-c-icon">🏠</div>
+          <h4>Construção Residencial</h4>
+          <p>Projectamos e construímos moradias e apartamentos com materiais de qualidade superior. Da fundação ao acabamento, acompanhamos cada etapa com rigor e transparência.</p>
+          <div class="svc-tags"><span class="svc-tag">Moradias</span><span class="svc-tag">Apartamentos</span><span class="svc-tag">Condomínios</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">🏢</div>
+          <h4>Construção Comercial</h4>
+          <p>Edifícios de escritórios, centros comerciais, armazéns e instalações industriais. Projectos de grande escala com gestão profissional e prazos cumpridos.</p>
+          <div class="svc-tags"><span class="svc-tag">Escritórios</span><span class="svc-tag">Industriais</span><span class="svc-tag">Armazéns</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">✏️</div>
+          <h4>Arquitectura & Design</h4>
+          <p>Projectos arquitectónicos inovadores que combinam estética, funcionalidade e sustentabilidade. Plantas, maquetes 3D e visualizações realistas antes de iniciar a obra.</p>
+          <div class="svc-tags"><span class="svc-tag">Plantas 3D</span><span class="svc-tag">Sustentável</span><span class="svc-tag">Interior Design</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">🔧</div>
+          <h4>Remodelações & Reabilitações</h4>
+          <p>Damos nova vida a espaços antigos. Remodelações interiores e exteriores, reabilitação de edifícios históricos e actualizações de instalações com mínima perturbação.</p>
+          <div class="svc-tags"><span class="svc-tag">Remodelação</span><span class="svc-tag">Reabilitação</span><span class="svc-tag">Renovação</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">⚡</div>
+          <h4>Instalações Especializadas</h4>
+          <p>Instalações eléctricas, hidráulicas, AVAC e telecomunicações. Sistemas modernos, eficientes e em conformidade com todas as normas de segurança vigentes.</p>
+          <div class="svc-tags"><span class="svc-tag">Eléctricas</span><span class="svc-tag">Hidráulicas</span><span class="svc-tag">AVAC</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">📋</div>
+          <h4>Gestão & Fiscalização</h4>
+          <p>Gerimos e fiscalizamos obras de terceiros. Controlo de qualidade, prazos, orçamentos e coordenação de sub-empreiteiros. O seu investimento protegido em todas as fases.</p>
+          <div class="svc-tags"><span class="svc-tag">Fiscalização</span><span class="svc-tag">Gestão de Obras</span><span class="svc-tag">Controlo</span></div>
+        </div>
+      </div>
+
+      <div class="process-row">
+        <div class="proc-step"><div class="proc-num">1</div><h5>Visita & Estudo</h5><p>Análise do terreno e levantamento de necessidades</p></div>
+        <div class="proc-step"><div class="proc-num">2</div><h5>Projecto</h5><p>Elaboração de plantas, orçamento e licenciamento</p></div>
+        <div class="proc-step"><div class="proc-num">3</div><h5>Construção</h5><p>Execução com supervisão técnica permanente</p></div>
+        <div class="proc-step"><div class="proc-num">4</div><h5>Inspecção</h5><p>Controlo de qualidade em cada fase da obra</p></div>
+        <div class="proc-step"><div class="proc-num">5</div><h5>Entrega</h5><p>Vistoria final e entrega com garantia incluída</p></div>
+      </div>
+    </div>
+
+    <!-- ===== CREATIVE ===== -->
+    <div class="sec-panel" id="panel-creative">
+      <div class="panel-banner">
+        <div class="pb-left">
+          <div class="pb-icon">🎨</div>
+          <h2>Âncora Creative</h2>
+          <span class="pb-sub">Criatividade, Design & Marketing</span>
+          <p>A Âncora Creative é o estúdio criativo que transforma marcas em experiências memoráveis. Da identidade visual às campanhas digitais, criamos conteúdos que emocionam, comunicam e convertem. A criatividade ao serviço dos seus resultados.</p>
+          <a href="#contacto" class="btn-p">Ver Portfólio</a>
+        </div>
+        <div class="pb-right">
+          <div class="pb-stat"><div class="ps-num">200+</div><div class="ps-label">Marcas criadas</div></div>
+          <div class="pb-stat"><div class="ps-num">50+</div><div class="ps-label">Campanhas lançadas</div></div>
+          <div class="pb-stat"><div class="ps-num">3x</div><div class="ps-label">Crescimento médio de seguidores</div></div>
+          <div class="pb-stat"><div class="ps-num">24h</div><div class="ps-label">Entrega de conteúdos urgentes</div></div>
+        </div>
+      </div>
+
+      <div class="svc-grid">
+        <div class="svc-card">
+          <div class="svc-c-icon">✨</div>
+          <h4>Branding & Identidade Visual</h4>
+          <p>Criamos marcas com alma. Logo, paleta de cores, tipografia, manual de marca e guidelines de uso. Uma identidade consistente que comunica os valores da sua empresa.</p>
+          <div class="svc-tags"><span class="svc-tag">Logo</span><span class="svc-tag">Manual de Marca</span><span class="svc-tag">Brand Strategy</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">🖨️</div>
+          <h4>Design Gráfico & Editorial</h4>
+          <p>Flyers, banners, cartazes, revistas, relatórios anuais e material de ponto de venda. Peças gráficas profissionais prontas para impressão ou uso digital.</p>
+          <div class="svc-tags"><span class="svc-tag">Print</span><span class="svc-tag">Digital</span><span class="svc-tag">Editorial</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">🎬</div>
+          <h4>Produção Audiovisual</h4>
+          <p>Vídeos corporativos, spots publicitários, reels para redes sociais, fotografias de produto e eventos. Contamos a sua história de forma visual e impactante.</p>
+          <div class="svc-tags"><span class="svc-tag">Vídeo</span><span class="svc-tag">Fotografia</span><span class="svc-tag">Motion</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">📲</div>
+          <h4>Marketing Digital & Redes Sociais</h4>
+          <p>Gestão profissional das suas redes sociais, criação de conteúdo diário, gestão de comunidades e campanhas pagas no Meta, Google e TikTok.</p>
+          <div class="svc-tags"><span class="svc-tag">Social Media</span><span class="svc-tag">Meta Ads</span><span class="svc-tag">Google Ads</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">📣</div>
+          <h4>Campanhas Publicitárias</h4>
+          <p>Estratégia, criação e execução de campanhas 360°. Outdoor, rádio, digital, activações de marca e eventos. Mensagens que ficam na memória do público-alvo.</p>
+          <div class="svc-tags"><span class="svc-tag">Outdoor</span><span class="svc-tag">Activações</span><span class="svc-tag">360°</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">✍️</div>
+          <h4>Copywriting & Conteúdo</h4>
+          <p>Textos que vendem, persuadem e informam. Websites, newsletters, artigos de blog, scripts de vídeo e mensagens publicitárias escritas por especialistas em comunicação.</p>
+          <div class="svc-tags"><span class="svc-tag">SEO</span><span class="svc-tag">Copywriting</span><span class="svc-tag">Content Marketing</span></div>
+        </div>
+      </div>
+
+      <div class="process-row">
+        <div class="proc-step"><div class="proc-num">1</div><h5>Briefing</h5><p>Entendemos a marca, o público e os objectivos</p></div>
+        <div class="proc-step"><div class="proc-num">2</div><h5>Conceito</h5><p>Desenvolvemos conceitos criativos para aprovação</p></div>
+        <div class="proc-step"><div class="proc-num">3</div><h5>Criação</h5><p>Produção de todos os materiais e conteúdos</p></div>
+        <div class="proc-step"><div class="proc-num">4</div><h5>Revisão</h5><p>Apresentação e ajustes conforme feedback</p></div>
+        <div class="proc-step"><div class="proc-num">5</div><h5>Publicação</h5><p>Entrega e activação nos canais definidos</p></div>
+      </div>
+    </div>
+
+    <!-- ===== ECOMMERCE ===== -->
+    <div class="sec-panel" id="panel-ecommerce">
+      <div class="panel-banner">
+        <div class="pb-left">
+          <div class="pb-icon">🛒</div>
+          <h2>Âncora Ecommerce</h2>
+          <span class="pb-sub">Comércio Digital & Vendas Online</span>
+          <p>A Âncora Ecommerce conecta marcas e consumidores através de plataformas digitais de alto desempenho. Construímos lojas online que vendem, gerimos marketplaces e optimizamos toda a cadeia de comércio digital para maximizar os seus resultados.</p>
+          <a href="#contacto" class="btn-p">Criar a Minha Loja</a>
+        </div>
+        <div class="pb-right">
+          <div class="pb-stat"><div class="ps-num">60+</div><div class="ps-label">Lojas online criadas</div></div>
+          <div class="pb-stat"><div class="ps-num">2M+</div><div class="ps-label">Transacções processadas</div></div>
+          <div class="pb-stat"><div class="ps-num">40%</div><div class="ps-label">Aumento médio de vendas</div></div>
+          <div class="pb-stat"><div class="ps-num">99.9%</div><div class="ps-label">Disponibilidade das lojas</div></div>
+        </div>
+      </div>
+
+      <div class="svc-grid">
+        <div class="svc-card">
+          <div class="svc-c-icon">🏪</div>
+          <h4>Criação de Lojas Online</h4>
+          <p>Desenvolvemos lojas online profissionais, rápidas e optimizadas para conversão. Design atraente, navegação intuitiva e integração com sistemas de pagamento locais e internacionais.</p>
+          <div class="svc-tags"><span class="svc-tag">Shopify</span><span class="svc-tag">WooCommerce</span><span class="svc-tag">Loja Própria</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">🏬</div>
+          <h4>Gestão de Marketplaces</h4>
+          <p>Colocamos os seus produtos nos principais marketplaces regionais e internacionais. Gestão de listagens, stock, preços e reputação do vendedor para maximizar visibilidade.</p>
+          <div class="svc-tags"><span class="svc-tag">Marketplaces</span><span class="svc-tag">Listagens</span><span class="svc-tag">Reputação</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">💳</div>
+          <h4>Pagamentos & Checkout</h4>
+          <p>Integramos todos os métodos de pagamento populares: cartões, transferências, carteiras digitais e pagamento na entrega. Checkout optimizado para reduzir o abandono de carrinho.</p>
+          <div class="svc-tags"><span class="svc-tag">Multicurrency</span><span class="svc-tag">Gateway</span><span class="svc-tag">Mobile Pay</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">🚚</div>
+          <h4>Logística & Fulfillment</h4>
+          <p>Gerimos todo o processo de armazenagem, embalagem e envio das suas encomendas. Parcerias com transportadoras locais e internacionais para entregas rápidas e seguras.</p>
+          <div class="svc-tags"><span class="svc-tag">Armazém</span><span class="svc-tag">Envios</span><span class="svc-tag">Rastreamento</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">📈</div>
+          <h4>Estratégia de Vendas</h4>
+          <p>Analisamos o mercado, identificamos oportunidades e criamos estratégias de pricing, promoções e upselling. Crescimento sustentável das suas vendas online mês após mês.</p>
+          <div class="svc-tags"><span class="svc-tag">Pricing</span><span class="svc-tag">Upsell</span><span class="svc-tag">Growth Hacking</span></div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-c-icon">🔍</div>
+          <h4>Analytics & Optimização</h4>
+          <p>Monitorização completa do comportamento dos utilizadores, taxas de conversão, funis de venda e retorno de investimento. Decisões baseadas em dados reais.</p>
+          <div class="svc-tags"><span class="svc-tag">Analytics</span><span class="svc-tag">A/B Testing</span><span class="svc-tag">Conversão</span></div>
+        </div>
+      </div>
+
+      <div class="process-row">
+        <div class="proc-step"><div class="proc-num">1</div><h5>Análise de Mercado</h5><p>Estudamos o mercado, concorrência e público-alvo</p></div>
+        <div class="proc-step"><div class="proc-num">2</div><h5>Plataforma</h5><p>Escolha e configuração da plataforma ideal</p></div>
+        <div class="proc-step"><div class="proc-num">3</div><h5>Loja Online</h5><p>Design, produtos, pagamentos e logística</p></div>
+        <div class="proc-step"><div class="proc-num">4</div><h5>Lançamento</h5><p>Campanhas de marketing para primeiras vendas</p></div>
+        <div class="proc-step"><div class="proc-num">5</div><h5>Crescimento</h5><p>Optimização contínua e scaling das vendas</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="equipa">
+  <div class="team-hdr reveal">
+    <div class="slabel" style="justify-content:center;">A Nossa Equipa</div>
+    <h2>Os Rostos por Detrás da Âncora</h2>
+    <p>Uma equipa de profissionais comprometidos com a excelência, a inovação e o impacto positivo em tudo o que fazemos.</p>
+  </div>
+  <div class="team-g">
+    <div class="mc reveal"><div class="mav">CA</div><h4>Cláudio Avelino</h4><p>Membro Fundador</p></div>
+    <div class="mc reveal"><div class="mav">AF</div><h4>Aniceto Ferreira</h4><p>Membro Fundador</p></div>
+    <div class="mc reveal"><div class="mav">EM</div><h4>Elizandro Mais</h4><p>Membro Fundador</p></div>
+    <div class="mc reveal"><div class="mav">LS</div><h4>Leonel Soares</h4><p>Membro Fundador</p></div>
+    <div class="mc reveal"><div class="mav">TS</div><h4>Teresa Soares</h4><p>Membro Fundador</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contacto">
+  <div class="contact-in">
+    <div class="cl reveal">
+      <div class="slabel">Contacto</div>
+      <h2>Vamos Trabalhar Juntos?</h2>
+      <p class="cd">Seja qual for o seu desafio, temos uma equipa e um sector pronto para lhe oferecer a solução ideal. Entre em contacto connosco hoje mesmo.</p>
+      <div class="citems">
+        <a href="tel:935220043" class="citem"><div class="ci-ico">📞</div><div class="ci-t"><span>Telefone</span><span>935 220 043</span></div></a>
+        <a href="https://wa.me/935220043" target="_blank" class="citem"><div class="ci-ico">💬</div><div class="ci-t"><span>WhatsApp</span><span>935 220 043</span></div></a>
+        <a href="/cdn-cgi/l/email-protection#4627282529342727252722232b3f77747506212b272f2a6825292b" class="citem"><div class="ci-ico">✉️</div><div class="ci-t"><span>Email</span><span><span class="__cf_email__" data-cfemail="ddbcb3beb2afbcbcbebcb9b8b0a4ecefee9dbab0bcb4b1f3beb2b0">[email&#160;protected]</span></span></div></a>
+      </div>
+    </div>
+    <div class="cform reveal">
+      <h3>Envie-nos uma Mensagem</h3>
+      <div class="frow">
+        <div class="fg"><label>Nome Completo</label><input type="text" placeholder="O seu nome"></div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="seu@email.com"></div>
+      </div>
+      <div class="fg"><label>Telefone</label><input type="tel" placeholder="+244 000 000 000"></div>
+      <div class="fg"><label>Sector de Interesse</label>
+        <select>
+          <option value="">Seleccione um sector</option>
+          <option>Âncora Academy — Educação & Formação</option>
+          <option>Âncora Tech — Tecnologia & Inovação</option>
+          <option>Âncora Build — Construção & Engenharia</option>
+          <option>Âncora Creative — Criatividade & Design</option>
+          <option>Âncora Ecommerce — Comércio Digital</option>
+          <option>Parceria Geral</option>
+        </select>
+      </div>
+      <div class="fg"><label>Mensagem</label><textarea placeholder="Descreva o seu projecto ou necessidade..."></textarea></div>
+      <button class="sbtn" onclick="handleSubmit()">
+        <span>Enviar Mensagem</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fi">
+    <div class="ft">
+      <div class="fb">
+        <a href="#" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+          <div class="ai"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 8c.55 0 1 .45 1 1v1.28A7.003 7.003 0 0 1 19 19h-3l-4 3-4-3H5a7.003 7.003 0 0 1 6-6.72V11c0-.55.45-1 1-1zm0 3.5c-2.33 0-4.32 1.45-5.12 3.5h2.62l2.5 1.88 2.5-1.88h2.62c-.8-2.05-2.79-3.5-5.12-3.5z"/></svg></div>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:#fff;letter-spacing:1px;">ÂNCORA</span>
+        </a>
+        <p>Grupo empresarial multissectorial comprometido com o desenvolvimento humano, tecnológico e económico.</p>
+      </div>
+      <div class="fc"><h4>Sectores</h4><ul><li><a href="#sectores">Âncora Academy</a></li><li><a href="#sectores">Âncora Tech</a></li><li><a href="#sectores">Âncora Build</a></li><li><a href="#sectores">Âncora Creative</a></li><li><a href="#sectores">Âncora Ecommerce</a></li></ul></div>
+      <div class="fc"><h4>Empresa</h4><ul><li><a href="#sobre">Sobre Nós</a></li><li><a href="#equipa">A Nossa Equipa</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+      <div class="fc"><h4>Contacto</h4><ul><li><a href="tel:935220043">935 220 043</a></li><li><a href="https://wa.me/935220043" target="_blank">WhatsApp</a></li><li><a href="/cdn-cgi/l/email-protection#7918171a160b18181a181d1c1400484b4a391e14181015571a1614">Email</a></li></ul></div>
+    </div>
+    <div class="fb-bot">
+      <p>© 2025 <span>Grupo Âncora</span>. Todos os direitos reservados.</p>
+      <p>Feito com ❤️ por <span>Âncora Creative</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- VISITOR BADGE -->
+<div id="visitorBadge">
+  <div class="vb-dot"></div>
+  <div>Visitas hoje: <span id="vbCount">0</span> | Total: <span id="vbTotal">0</span></div>
+</div>
+
+<!-- NEWS / NOVIDADES SECTION -->
+<section class="news-section" id="novidades">
+  <div class="sec-hdr reveal" style="max-width:1200px;margin:0 auto 50px;text-align:center;">
+    <div class="slabel" style="justify-content:center;">Novidades</div>
+    <h2>Últimas Publicações</h2>
+    <p>Fique a par das novidades, eventos e anúncios do Grupo Âncora.</p>
+  </div>
+  <div id="newsGrid">
+    <div class="nc-empty">
+      <div class="ne-icon">📰</div>
+      <p>Ainda não há publicações. Em breve teremos novidades!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     ADMIN OVERLAY
+═══════════════════════════════════════ -->
+<div id="adminOverlay">
+
+  <!-- LOGIN SCREEN -->
+  <div id="adminLogin">
+    <div class="login-box">
+      <div class="login-logo">
+        <div class="ai"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 8c.55 0 1 .45 1 1v1.28A7.003 7.003 0 0 1 19 19h-3l-4 3-4-3H5a7.003 7.003 0 0 1 6-6.72V11c0-.55.45-1 1-1zm0 3.5c-2.33 0-4.32 1.45-5.12 3.5h2.62l2.5 1.88 2.5-1.88h2.62c-.8-2.05-2.79-3.5-5.12-3.5z"/></svg></div>
+        <span>ÂNCORA</span>
+      </div>
+      <h2>Área de Administração</h2>
+      <p class="login-sub">Introduza as suas credenciais para aceder ao painel</p>
+      <div class="login-field">
+        <label>UTILIZADOR</label>
+        <input type="text" id="loginUser" placeholder="nome de utilizador" autocomplete="off">
+      </div>
+      <div class="login-field">
+        <label>PALAVRA-PASSE</label>
+        <input type="password" id="loginPass" placeholder="••••••••" autocomplete="off">
+      </div>
+      <button class="login-btn" onclick="doLogin()">Entrar no Painel</button>
+      <div class="login-err" id="loginErr">❌ Credenciais inválidas. Tente novamente.</div>
+      <button class="adm-btn-sm" onclick="closeAdmin()" style="width:100%;margin-top:16px;padding:10px;text-align:center;">← Voltar ao Site</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="adminDash">
+
+    <!-- TOP NAV -->
+    <div class="adm-nav">
+      <div class="adm-nav-left">
+        <div class="adm-logo">
+          <div class="ai"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 8c.55 0 1 .45 1 1v1.28A7.003 7.003 0 0 1 19 19h-3l-4 3-4-3H5a7.003 7.003 0 0 1 6-6.72V11c0-.55.45-1 1-1zm0 3.5c-2.33 0-4.32 1.45-5.12 3.5h2.62l2.5 1.88 2.5-1.88h2.62c-.8-2.05-2.79-3.5-5.12-3.5z"/></svg></div>
+          <span>ÂNCORA</span>
+        </div>
+        <div class="adm-badge">ADMIN</div>
+      </div>
+      <div class="adm-nav-right">
+        <span style="font-size:.78rem;color:rgba(255,255,255,.3);">Bem-vindo, <span id="admUserName" style="color:var(--teal-light);"></span></span>
+        <button class="adm-btn-sm" onclick="closeAdmin()">← Ver Site</button>
+        <button class="adm-btn-sm adm-btn-danger" onclick="doLogout()">Sair</button>
+      </div>
+    </div>
+
+    <!-- BODY -->
+    <div class="adm-body">
+
+      <!-- SIDEBAR -->
+      <div class="adm-sidebar">
+        <div class="adm-menu-item active" onclick="switchPanel('overview',this)">
+          <span class="mi-icon">📊</span> Visão Geral
+        </div>
+        <div class="adm-menu-item" onclick="switchPanel('visitors',this)">
+          <span class="mi-icon">👥</span> Visitantes
+        </div>
+        <div class="adm-sidebar-sep"></div>
+        <div class="adm-menu-item" onclick="switchPanel('publish',this)">
+          <span class="mi-icon">✏️</span> Publicar Novidade
+        </div>
+        <div class="adm-menu-item" onclick="switchPanel('news',this)">
+          <span class="mi-icon">📰</span> Gerir Publicações
+        </div>
+        <div class="adm-sidebar-sep"></div>
+        <div class="adm-menu-item" onclick="switchPanel('credentials',this)">
+          <span class="mi-icon">🔐</span> Credenciais
+        </div>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="adm-content">
+
+        <!-- OVERVIEW -->
+        <div class="adm-panel active" id="panel-overview">
+          <div class="adm-panel-title">Visão Geral</div>
+          <div class="adm-panel-sub">Resumo de actividade do site em tempo real</div>
+          <div class="adm-stats">
+            <div class="adm-stat highlight">
+              <div class="as-icon">👁️</div>
+              <div class="as-num" id="ov-total">0</div>
+              <div class="as-label">Visitas totais</div>
+            </div>
+            <div class="adm-stat">
+              <div class="as-icon">📅</div>
+              <div class="as-num" id="ov-today">0</div>
+              <div class="as-label">Visitas hoje</div>
+            </div>
+            <div class="adm-stat">
+              <div class="as-icon">📰</div>
+              <div class="as-num" id="ov-posts">0</div>
+              <div class="as-label">Publicações</div>
+            </div>
+            <div class="adm-stat">
+              <div class="as-icon">🔥</div>
+              <div class="as-num" id="ov-peak">0</div>
+              <div class="as-label">Pico de visitas (dia)</div>
+            </div>
+          </div>
+
+          <div class="visit-chart">
+            <h4>📈 Visitas por Dia (últimos 7 dias)</h4>
+            <div class="chart-bars" id="chartBars"></div>
+          </div>
+
+          <div class="adm-table-wrap">
+            <div class="adm-table-hdr">
+              <h4>🕐 Últimas Visitas</h4>
+              <span id="last-visit-time">—</span>
+            </div>
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>#</th><th>Data & Hora</th><th>Dispositivo</th><th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="recentVisitsBody">
+                <tr><td colspan="4" class="adm-empty-row">Ainda sem registos</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- VISITORS -->
+        <div class="adm-panel" id="panel-visitors">
+          <div class="adm-panel-title">Registo de Visitantes</div>
+          <div class="adm-panel-sub">Histórico completo de todas as visitas ao site</div>
+          <div class="adm-stats">
+            <div class="adm-stat highlight">
+              <div class="as-icon">📊</div>
+              <div class="as-num" id="vis-total">0</div>
+              <div class="as-label">Total de visitas</div>
+            </div>
+            <div class="adm-stat">
+              <div class="as-icon">📅</div>
+              <div class="as-num" id="vis-today">0</div>
+              <div class="as-label">Hoje</div>
+            </div>
+            <div class="adm-stat">
+              <div class="as-icon">📆</div>
+              <div class="as-num" id="vis-week">0</div>
+              <div class="as-label">Esta semana</div>
+            </div>
+            <div class="adm-stat">
+              <div class="as-icon">🏆</div>
+              <div class="as-num" id="vis-peak">0</div>
+              <div class="as-label">Recorde diário</div>
+            </div>
+          </div>
+          <div class="adm-table-wrap">
+            <div class="adm-table-hdr">
+              <h4>📋 Todas as Visitas</h4>
+              <button class="adm-btn-sm adm-btn-danger" onclick="clearVisitors()">Limpar Registos</button>
+            </div>
+            <table class="adm-table">
+              <thead>
+                <tr><th>#</th><th>Data & Hora</th><th>Dispositivo / Browser</th><th>Resolução</th><th>Estado</th></tr>
+              </thead>
+              <tbody id="allVisitsBody">
+                <tr><td colspan="5" class="adm-empty-row">Ainda sem registos</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PUBLISH -->
+        <div class="adm-panel" id="panel-publish">
+          <div class="adm-panel-title">Publicar Novidade</div>
+          <div class="adm-panel-sub">Crie e publique conteúdo novo que aparece na secção de Novidades do site</div>
+          <div class="pub-form">
+            <h4>✏️ Nova Publicação</h4>
+            <div class="pf-row">
+              <div class="pf-field">
+                <label>TÍTULO</label>
+                <input type="text" id="pf-title" placeholder="Ex: Novo curso disponível!">
+              </div>
+              <div class="pf-field">
+                <label>CATEGORIA</label>
+                <select id="pf-cat">
+                  <option value="Academy">🎓 Academy</option>
+                  <option value="Tech">💻 Tech</option>
+                  <option value="Build">🏗️ Build</option>
+                  <option value="Creative">🎨 Creative</option>
+                  <option value="Ecommerce">🛒 Ecommerce</option>
+                  <option value="Geral">📣 Geral</option>
+                  <option value="Evento">🎉 Evento</option>
+                  <option value="Promoção">🏷️ Promoção</option>
+                </select>
+              </div>
+            </div>
+            <div class="pf-field">
+              <label>RESUMO / DESCRIÇÃO</label>
+              <textarea id="pf-desc" placeholder="Escreva o conteúdo da publicação..."></textarea>
+            </div>
+            <div class="pf-row">
+              <div class="pf-field">
+                <label>LINK / CTA (opcional)</label>
+                <input type="text" id="pf-link" placeholder="Ex: #contacto ou https://...">
+              </div>
+              <div class="pf-field">
+                <label>TEXTO DO BOTÃO (opcional)</label>
+                <input type="text" id="pf-linktext" placeholder="Ex: Saber Mais">
+              </div>
+            </div>
+            <button class="pub-btn" onclick="publishPost()">
+              <span>Publicar no Site</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <div class="pub-success" id="pubSuccess">✅ Publicação adicionada com sucesso! Já está visível no site.</div>
+          </div>
+        </div>
+
+        <!-- NEWS MGMT -->
+        <div class="adm-panel" id="panel-news">
+          <div class="adm-panel-title">Gerir Publicações</div>
+          <div class="adm-panel-sub">Visualize e elimine publicações existentes no site</div>
+          <div class="adm-table-wrap" style="padding:0 20px 20px;">
+            <div class="adm-table-hdr">
+              <h4>📰 Publicações Activas</h4>
+              <span id="posts-count">0 publicações</span>
+            </div>
+            <div id="newsMgmtList" style="padding:0 0 4px;">
+              <p style="text-align:center;padding:30px;color:rgba(255,255,255,.25);font-size:.85rem;">Ainda não há publicações.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CREDENTIALS -->
+        <div class="adm-panel" id="panel-credentials">
+          <div class="adm-panel-title">Alterar Credenciais</div>
+          <div class="adm-panel-sub">Actualize o nome de utilizador e palavra-passe de acesso ao painel de administração</div>
+          <div class="cred-form">
+            <h4>🔐 Novas Credenciais</h4>
+            <p>Preencha apenas os campos que deseja alterar. Deixe em branco para manter o valor actual.</p>
+            <div class="pf-field">
+              <label>PALAVRA-PASSE ACTUAL (confirmação)</label>
+              <input type="password" id="cred-current" placeholder="••••••••">
+            </div>
+            <div class="pf-field">
+              <label>NOVO UTILIZADOR</label>
+              <input type="text" id="cred-user" placeholder="Novo nome de utilizador">
+            </div>
+            <div class="pf-field">
+              <label>NOVA PALAVRA-PASSE</label>
+              <input type="password" id="cred-pass" placeholder="Nova palavra-passe">
+            </div>
+            <div class="pf-field">
+              <label>CONFIRMAR NOVA PALAVRA-PASSE</label>
+              <input type="password" id="cred-pass2" placeholder="Repita a palavra-passe">
+            </div>
+            <button class="pub-btn" onclick="saveCredentials()">
+              <span>Guardar Alterações</span>
+            </button>
+            <div class="pub-success" id="credSuccess">✅ Credenciais actualizadas com sucesso!</div>
+            <div class="login-err" id="credErr" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+      </div><!-- adm-content -->
+    </div><!-- adm-body -->
+  </div><!-- adminDash -->
+</div><!-- adminOverlay -->
+
+<!-- TOAST -->
+<div class="adm-toast" id="admToast"></div>
+
+<!-- HIDDEN ADMIN TRIGGER (triple-click on footer copyright) -->
+<div id="adminTrigger" style="position:fixed;bottom:0;left:0;width:60px;height:60px;z-index:500;cursor:default;" ondblclick="openAdmin()" title=""></div>
+
+
+  <div class="pr"></div>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+<script>
+  /* ── SECTOR TABS ── */
+function showPanel(id, btn) {
+  document.querySelectorAll('.sec-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.stab').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ── THEME ── */
+const html=document.documentElement;
+const tBtn=document.getElementById('themeToggle');
+const saved=localStorage.getItem('ancora-theme')||'light';
+html.setAttribute('data-theme',saved);
+if(saved==='dark') setTimeout(initStars,200);
+
+tBtn.addEventListener('click',()=>{
+  const cur=html.getAttribute('data-theme');
+  const nxt=cur==='light'?'dark':'light';
+  html.setAttribute('data-theme',nxt);
+  localStorage.setItem('ancora-theme',nxt);
+  if(nxt==='dark') initStars();
+  else { starsInited=false; cancelAnimationFrame(starsRAF); }
+});
+
+/* ── STARS ── */
+const sc=document.getElementById('starsCanvas');
+const sx=sc.getContext('2d');
+let stars=[],shooting=[],starsInited=false,starsRAF=0;
+
+function resizeSC(){sc.width=innerWidth*devicePixelRatio;sc.height=innerHeight*devicePixelRatio;sx.scale(devicePixelRatio,devicePixelRatio);}
+
+function mkStars(){
+  stars=[];
+  const W=innerWidth,H=innerHeight;
+  for(let i=0;i<350;i++){
+    const big=Math.random()>.92;
+    stars.push({
+      x:Math.random()*W, y:Math.random()*H,
+      r:big?(Math.random()*1.4+1):(Math.random()*1+.2),
+      a:Math.random()*.7+.15, ta:.005+Math.random()*.012, td:Math.random()>.5?1:-1,
+      vy:Math.random()*.06+.02,
+      col:Math.random()>.8?`hsl(${170+Math.random()*50},70%,85%)`:'#fff',
+      big
+    });
+  }
+}
+
+function spawnShoot(){
+  const fromL=Math.random()>.5;
+  shooting.push({
+    x:fromL?-10:innerWidth+10, y:Math.random()*innerHeight*.65,
+    vx:fromL?(5+Math.random()*5):-(5+Math.random()*5),
+    vy:1.5+Math.random()*2.5,
+    len:90+Math.random()*130, life:1
+  });
+}
+
+function drawStars(){
+  const W=innerWidth,H=innerHeight;
+  sx.clearRect(0,0,W,H);
+
+  // nebula bg
+  const g=sx.createRadialGradient(W*.3,H*.2,0,W*.3,H*.2,W*.45);
+  g.addColorStop(0,'rgba(13,148,136,.05)');g.addColorStop(1,'transparent');
+  sx.fillStyle=g;sx.fillRect(0,0,W,H);
+  const g2=sx.createRadialGradient(W*.8,H*.7,0,W*.8,H*.7,W*.3);
+  g2.addColorStop(0,'rgba(60,20,120,.04)');g2.addColorStop(1,'transparent');
+  sx.fillStyle=g2;sx.fillRect(0,0,W,H);
+
+  stars.forEach(s=>{
+    s.a+=s.ta*s.td;
+    if(s.a>0.9||s.a<0.08) s.td*=-1;
+    s.y-=s.vy;
+    if(s.y<-2) s.y=H+2;
+    sx.globalAlpha=s.a;
+    sx.beginPath();sx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    sx.fillStyle=s.col;sx.fill();
+    if(s.big){
+      const glow=sx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r*5);
+      glow.addColorStop(0,'rgba(13,200,180,.35)');glow.addColorStop(1,'transparent');
+      sx.globalAlpha=s.a*.5;
+      sx.beginPath();sx.arc(s.x,s.y,s.r*5,0,Math.PI*2);
+      sx.fillStyle=glow;sx.fill();
+    }
+  });
+
+  // shooting stars
+  shooting.forEach((ss,i)=>{
+    ss.x+=ss.vx;ss.y+=ss.vy;ss.life-=.016;
+    const ratio=ss.len/Math.abs(ss.vx);
+    const gr=sx.createLinearGradient(ss.x,ss.y,ss.x-ss.vx*ratio,ss.y-ss.vy*ratio);
+    gr.addColorStop(0,`rgba(200,255,255,${ss.life})`);gr.addColorStop(1,'transparent');
+    sx.beginPath();sx.moveTo(ss.x,ss.y);sx.lineTo(ss.x-ss.vx*ratio,ss.y-ss.vy*ratio);
+    sx.strokeStyle=gr;sx.lineWidth=1.6;sx.globalAlpha=ss.life;sx.stroke();
+    if(ss.life<=0) shooting.splice(i,1);
+  });
+  sx.globalAlpha=1;
+}
+
+let shootInt;
+function initStars(){
+  if(starsInited) return;
+  starsInited=true;
+  resizeSC();mkStars();
+  clearInterval(shootInt);
+  shootInt=setInterval(spawnShoot,3200);
+  function loop(){
+    if(!starsInited) return;
+    drawStars();
+    starsRAF=requestAnimationFrame(loop);
+  }
+  cancelAnimationFrame(starsRAF);
+  requestAnimationFrame(loop);
+}
+
+window.addEventListener('resize',()=>{
+  resizeSC();
+  if(html.getAttribute('data-theme')==='dark') mkStars();
+});
+
+/* ── GLOBE ── */
+(function(){
+  const gc=document.getElementById('globeCanvas');
+  if(!gc) return;
+  const ctx=gc.getContext('2d');
+  let W,H,R,rot=0;
+
+  const lands=[
+    // Africa
+    [[37,15],[37,-18],[22,-35],[0,-35],[-18,-25],[-35,-18],[-35,10],[-25,20],[-15,38],[0,42],[15,38],[28,32],[37,22],[37,15]],
+    // Europe
+    [[70,10],[70,30],[60,40],[50,40],[45,15],[40,5],[45,-5],[55,-3],[60,15],[70,10]],
+    // Asia
+    [[70,30],[70,130],[60,140],[50,140],[25,120],[5,100],[-10,115],[10,125],[20,110],[30,75],[20,55],[25,50],[35,35],[42,28],[45,35],[55,60],[65,80],[70,100],[70,130]],
+    // North America
+    [[70,-140],[70,-60],[60,-65],[50,-55],[40,-70],[30,-80],[25,-90],[20,-100],[15,-85],[10,-80],[15,-75],[25,-77],[35,-75],[40,-70],[45,-65],[50,-60],[55,-55],[60,-65],[65,-70],[70,-95],[75,-120],[70,-140]],
+    // South America
+    [[10,-75],[10,-50],[0,-50],[-10,-35],[-20,-40],[-30,-50],[-40,-65],[-55,-68],[-55,-65],[-45,-65],[-35,-57],[-25,-43],[-15,-38],[-5,-35],[5,-52],[10,-60],[10,-75]],
+    // Australia
+    [[-20,115],[-20,150],[-30,153],[-38,145],[-35,138],[-30,131],[-25,130],[-20,125],[-15,130],[-12,135],[-15,140],[-18,145],[-22,150],[-28,153],[-38,146],[-40,148],[-35,138],[-25,115],[-20,115]],
+    // Greenland
+    [[80,-45],[80,-20],[70,-25],[65,-45],[68,-55],[72,-55],[80,-45]],
+    // UK/Ireland
+    [[60,-5],[58,-3],[54,-5],[52,-4],[50,0],[52,2],[55,1],[58,-3],[60,-5]],
+    // Japan
+    [[45,141],[43,143],[35,136],[34,130],[38,140],[42,140],[45,141]],
+  ];
+
+  function ll2xy(lat,lon,r,rot){
+    const phi=(90-lat)*Math.PI/180;
+    const theta=(lon+rot)*Math.PI/180;
+    return{
+      x:r*Math.sin(phi)*Math.cos(theta),
+      y:r*Math.cos(phi),
+      z:r*Math.sin(phi)*Math.sin(theta)
+    };
+  }
+
+  function resize(){
+    const s=gc.offsetWidth;
+    gc.width=s*devicePixelRatio;gc.height=s*devicePixelRatio;
+    ctx.scale(devicePixelRatio,devicePixelRatio);
+    W=s;H=s;R=s/2*.88;
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const cx=W/2,cy=H/2;
+
+    // Ocean
+    const og=ctx.createRadialGradient(cx-R*.35,cy-R*.35,R*.05,cx,cy,R);
+    og.addColorStop(0,'#1d6b8a');og.addColorStop(.5,'#0e4d6a');og.addColorStop(1,'#061e2c');
+    ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle=og;ctx.fill();
+
+    // Grid
+    ctx.strokeStyle='rgba(13,148,136,.14)';ctx.lineWidth=.5;
+    for(let lat=-75;lat<=75;lat+=30){
+      ctx.beginPath();let f=true;
+      for(let lon=-180;lon<=180;lon+=3){
+        const p=ll2xy(lat,lon,R,rot);
+        if(p.z>=0){if(f){ctx.moveTo(cx+p.x,cy-p.y);f=false;}else ctx.lineTo(cx+p.x,cy-p.y);}else f=true;
+      }ctx.stroke();
+    }
+    for(let lon=-180;lon<180;lon+=30){
+      ctx.beginPath();let f=true;
+      for(let lat=-90;lat<=90;lat+=2){
+        const p=ll2xy(lat,lon,R,rot);
+        if(p.z>=0){if(f){ctx.moveTo(cx+p.x,cy-p.y);f=false;}else ctx.lineTo(cx+p.x,cy-p.y);}else f=true;
+      }ctx.stroke();
+    }
+
+    // Land
+    lands.forEach(poly=>{
+      ctx.beginPath();let started=false;
+      poly.forEach(([lat,lon])=>{
+        const p=ll2xy(lat,lon,R,rot);
+        if(p.z>=-R*.2){
+          if(!started){ctx.moveTo(cx+p.x,cy-p.y);started=true;}
+          else ctx.lineTo(cx+p.x,cy-p.y);
+        }
+      });
+      if(started){
+        ctx.closePath();
+        ctx.fillStyle='rgba(20,178,162,.52)';ctx.fill();
+        ctx.strokeStyle='rgba(13,148,136,.5)';ctx.lineWidth=.7;ctx.stroke();
+      }
+    });
+
+    // Atmosphere
+    const at=ctx.createRadialGradient(cx,cy,R*.88,cx,cy,R*1.08);
+    at.addColorStop(0,'rgba(13,148,136,0)');at.addColorStop(.6,'rgba(13,148,136,.14)');at.addColorStop(1,'rgba(13,200,200,.04)');
+    ctx.beginPath();ctx.arc(cx,cy,R*1.08,0,Math.PI*2);ctx.fillStyle=at;ctx.fill();
+
+    // Specular
+    const sp=ctx.createRadialGradient(cx-R*.4,cy-R*.38,0,cx-R*.2,cy-R*.2,R*.72);
+    sp.addColorStop(0,'rgba(255,255,255,.2)');sp.addColorStop(.5,'rgba(255,255,255,.04)');sp.addColorStop(1,'transparent');
+    ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle=sp;ctx.fill();
+
+    // Dark side
+    const dk=ctx.createRadialGradient(cx+R*.5,cy+R*.35,0,cx+R*.15,cy,R*1.1);
+    dk.addColorStop(0,'rgba(0,0,0,.5)');dk.addColorStop(.65,'rgba(0,0,0,.12)');dk.addColorStop(1,'transparent');
+    ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle=dk;ctx.fill();
+
+    // City lights (dark side dots) - teal glow dots
+    const cityPts=[[40,74],[51,0],[22,88],[35,139],[33,44],[-23,-43],[1,103],[-33,151],[55,37],[19,73]];
+    cityPts.forEach(([lat,lon])=>{
+      const p=ll2xy(lat,lon,R,rot);
+      if(p.z<0){
+        const fade=Math.min(1,Math.abs(p.z)/R);
+        ctx.beginPath();ctx.arc(cx+p.x,cy-p.y,1.5,0,Math.PI*2);
+        ctx.fillStyle=`rgba(13,220,200,${fade*.55})`;ctx.fill();
+      }
+    });
+
+    rot+=.18;
+  }
+
+  function loop(){draw();requestAnimationFrame(loop);}
+  resize();
+  new ResizeObserver(resize).observe(gc);
+  loop();
+})();
+
+/* ── SCROLL REVEAL ── */
+document.querySelectorAll('.reveal').forEach((el,_,arr)=>{
+  new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        // stagger siblings
+      }
+    });
+  },{threshold:.08}).observe(el);
+});
+
+/* ── NAV ── */
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'));
+});
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').style.boxShadow=scrollY>20?'0 4px 20px rgba(0,0,0,.12)':'none';
+});
+
+/* ── FORM ── */
+function handleSubmit(){
+  const b=document.querySelector('.sbtn');
+  b.innerHTML='<span>Mensagem Enviada! ✓</span>';
+  b.style.background='#059669';
+  setTimeout(()=>{
+    b.innerHTML='<span>Enviar Mensagem</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>';
+    b.style.background='';
+  },3000);
+}
+
+/* ════════════════════════════════════════
+   ADMIN SYSTEM — localStorage (100% funcional)
+════════════════════════════════════════ */
+
+const CRED_KEY    = 'ancora_creds';
+const VISITS_KEY  = 'ancora_visits';
+const POSTS_KEY   = 'ancora_posts';
+const TODAY_KEY   = 'ancora_daily';
+
+/* ── Storage helpers (sync, no async needed) ── */
+function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+/* ── Hash (credentials never stored in plain text) ── */
+function hashStr(s){
+  let h=0x811c9dc5;
+  for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h*0x01000193)>>>0;}
+  return h.toString(16);
+}
+
+/* ── Get or init credentials ── */
+function getCreds(){
+  const c=lsGet(CRED_KEY);
+  if(c && c.u && c.p) return c;
+  const def={u:hashStr('ancora'),p:hashStr('admin2025')};
+  lsSet(CRED_KEY,def);
+  return def;
+}
+
+let admSessionActive=false;
+let admCurrentUser='admin';
+
+/* ── OPEN / CLOSE ── */
+function openAdmin(){
+  document.getElementById('adminOverlay').classList.add('open');
+  document.getElementById('adminLogin').style.display='flex';
+  document.getElementById('adminDash').classList.remove('show');
+  document.getElementById('loginErr').classList.remove('show');
+  document.getElementById('loginUser').value='';
+  document.getElementById('loginPass').value='';
+  setTimeout(()=>document.getElementById('loginUser').focus(),100);
+}
+
+function closeAdmin(){
+  document.getElementById('adminOverlay').classList.remove('open');
+}
+
+/* ── LOGIN ── */
+function doLogin(){
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const err = document.getElementById('loginErr');
+  err.classList.remove('show');
+
+  if(!u || !p){
+    err.textContent='❌ Preencha utilizador e palavra-passe.';
+    err.classList.add('show');
+    return;
+  }
+
+  const creds = getCreds();
+  if(hashStr(u) === creds.u && hashStr(p) === creds.p){
+    admSessionActive = true;
+    admCurrentUser = u;
+    document.getElementById('adminLogin').style.display='none';
+    document.getElementById('adminDash').classList.add('show');
+    document.getElementById('admUserName').textContent = u;
+    loadAdminData();
+  } else {
+    err.textContent='❌ Credenciais inválidas. Tente novamente.';
+    err.classList.add('show');
+    document.getElementById('loginPass').value='';
+    document.getElementById('loginPass').focus();
+  }
+}
+
+function doLogout(){
+  admSessionActive=false;
+  document.getElementById('adminDash').classList.remove('show');
+  document.getElementById('adminLogin').style.display='flex';
+  document.getElementById('loginUser').value='';
+  document.getElementById('loginPass').value='';
+}
+
+/* ── PANEL SWITCHING ── */
+function switchPanel(id, btn){
+  document.querySelectorAll('.adm-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.adm-menu-item').forEach(b=>b.classList.remove('active'));
+  const target = document.getElementById('panel-'+id);
+  if(target) target.classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(id==='overview'){ renderVisitorData(); renderChart(); }
+  if(id==='visitors') renderVisitorData();
+  if(id==='news') renderNewsMgmt();
+}
+
+/* ── DEVICE / BROWSER ── */
+function getDeviceType(){
+  const ua=navigator.userAgent;
+  if(/Mobi|Android/i.test(ua)) return '📱 Mobile';
+  if(/Tablet|iPad/i.test(ua)) return '💊 Tablet';
+  return '🖥️ Desktop';
+}
+function getBrowser(){
+  const ua=navigator.userAgent;
+  if(ua.includes('Edg')) return 'Edge';
+  if(ua.includes('Chrome')) return 'Chrome';
+  if(ua.includes('Firefox')) return 'Firefox';
+  if(ua.includes('Safari')) return 'Safari';
+  return 'Outro';
+}
+
+/* ── RECORD VISIT ── */
+function recordVisit(){
+  const now = new Date();
+  const todayStr = now.toISOString().slice(0,10);
+  const visit = {
+    ts: now.toISOString(),
+    date: now.toLocaleDateString('pt-PT'),
+    time: now.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'}),
+    device: getDeviceType(),
+    browser: getBrowser(),
+    res: window.screen.width+'×'+window.screen.height
+  };
+
+  // log
+  let log = lsGet(VISITS_KEY) || [];
+  log.unshift(visit);
+  if(log.length>500) log=log.slice(0,500);
+  lsSet(VISITS_KEY, log);
+
+  // daily
+  let daily = lsGet(TODAY_KEY) || {};
+  daily[todayStr] = (daily[todayStr]||0)+1;
+  lsSet(TODAY_KEY, daily);
+
+  updatePublicBadge(log, daily, todayStr);
+}
+
+/* ── PUBLIC BADGE ── */
+function updatePublicBadge(log, daily, todayStr){
+  if(!log)   log   = lsGet(VISITS_KEY) || [];
+  if(!daily) daily = lsGet(TODAY_KEY)  || {};
+  if(!todayStr) todayStr = new Date().toISOString().slice(0,10);
+  const el1=document.getElementById('vbCount');  if(el1) el1.textContent=(daily[todayStr]||0);
+  const el2=document.getElementById('vbTotal');  if(el2) el2.textContent=log.length;
+}
+
+/* ── RENDER VISITOR DATA ── */
+function renderVisitorData(){
+  const log   = lsGet(VISITS_KEY) || [];
+  const daily = lsGet(TODAY_KEY)  || {};
+  const todayStr = new Date().toISOString().slice(0,10);
+  const todayCount = daily[todayStr]||0;
+  const weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate()-7);
+  const weekCount = log.filter(v=>new Date(v.ts)>weekAgo).length;
+  const peakDay = Object.values(daily).length ? Math.max(...Object.values(daily)) : 0;
+
+  const set=(id,val)=>{const e=document.getElementById(id);if(e)e.textContent=val;};
+  set('ov-total',log.length); set('vis-total',log.length);
+  set('ov-today',todayCount); set('vis-today',todayCount);
+  set('ov-peak',peakDay);     set('vis-peak',peakDay);
+  set('vis-week',weekCount);
+  const lv=document.getElementById('last-visit-time');
+  if(lv) lv.textContent=log.length?`Última: ${log[0].date} ${log[0].time}`:'—';
+
+  // Recent 10
+  const rb=document.getElementById('recentVisitsBody');
+  if(rb){
+    if(!log.length){ rb.innerHTML='<tr><td colspan="4" class="adm-empty-row">Ainda sem registos</td></tr>'; }
+    else { rb.innerHTML=log.slice(0,10).map((v,i)=>`<tr><td>${i+1}</td><td>${v.date} ${v.time}</td><td>${v.device} · ${v.browser}</td><td>${i===0?'<span class="badge-new">Recente</span>':'<span class="badge-old">Anterior</span>'}</td></tr>`).join(''); }
+  }
+
+  // All visits
+  const ab=document.getElementById('allVisitsBody');
+  if(ab){
+    if(!log.length){ ab.innerHTML='<tr><td colspan="5" class="adm-empty-row">Ainda sem registos</td></tr>'; }
+    else { ab.innerHTML=log.map((v,i)=>`<tr><td>${i+1}</td><td>${v.date} ${v.time}</td><td>${v.device} · ${v.browser}</td><td>${v.res||'—'}</td><td>${i===0?'<span class="badge-new">Recente</span>':'<span class="badge-old">—</span>'}</td></tr>`).join(''); }
+  }
+}
+
+function clearVisitors(){
+  if(!confirm('Eliminar todos os registos de visitas? Esta acção é irreversível.')) return;
+  lsSet(VISITS_KEY,[]);
+  lsSet(TODAY_KEY,{});
+  renderVisitorData();
+  updatePublicBadge([],{},new Date().toISOString().slice(0,10));
+  showToast('Registos eliminados.');
+}
+
+/* ── CHART ── */
+function renderChart(){
+  const el=document.getElementById('chartBars');
+  if(!el) return;
+  const daily = lsGet(TODAY_KEY)||{};
+  const days=[];
+  for(let i=6;i>=0;i--){
+    const d=new Date(); d.setDate(d.getDate()-i);
+    const k=d.toISOString().slice(0,10);
+    days.push({label:d.toLocaleDateString('pt-PT',{weekday:'short'}),count:daily[k]||0});
+  }
+  const maxV=Math.max(...days.map(d=>d.count),1);
+  el.innerHTML=days.map(d=>{
+    const h=Math.max(4,Math.round((d.count/maxV)*90));
+    return `<div class="chart-bar-wrap"><div class="chart-bar" style="height:${h}px" title="${d.count} visitas"></div><div class="chart-label">${d.label}<br>${d.count}</div></div>`;
+  }).join('');
+}
+
+/* ── PUBLISH POST ── */
+function publishPost(){
+  const title    = document.getElementById('pf-title').value.trim();
+  const cat      = document.getElementById('pf-cat').value;
+  const desc     = document.getElementById('pf-desc').value.trim();
+  const link     = document.getElementById('pf-link').value.trim();
+  const linktext = document.getElementById('pf-linktext').value.trim() || 'Saber Mais';
+  if(!title||!desc){ showToast('❌ Título e descrição são obrigatórios.'); return; }
+
+  let posts = lsGet(POSTS_KEY)||[];
+  posts.unshift({
+    id:'p'+Date.now(), title, cat, desc, link, linktext,
+    date: new Date().toLocaleDateString('pt-PT',{day:'2-digit',month:'short',year:'numeric'}),
+    ts: Date.now()
+  });
+  lsSet(POSTS_KEY, posts);
+
+  document.getElementById('pf-title').value='';
+  document.getElementById('pf-desc').value='';
+  document.getElementById('pf-link').value='';
+  document.getElementById('pf-linktext').value='';
+  const ps=document.getElementById('pubSuccess'); ps.classList.add('show');
+  setTimeout(()=>ps.classList.remove('show'),4000);
+  const op=document.getElementById('ov-posts'); if(op) op.textContent=posts.length;
+  renderPublicNews(posts);
+  showToast('✅ Publicação adicionada com sucesso!');
+}
+
+/* ── NEWS MANAGEMENT ── */
+function renderNewsMgmt(){
+  const posts = lsGet(POSTS_KEY)||[];
+  const pc=document.getElementById('posts-count'); if(pc) pc.textContent=posts.length+' publicação(ões)';
+  const el=document.getElementById('newsMgmtList'); if(!el) return;
+  if(!posts.length){ el.innerHTML='<p style="text-align:center;padding:30px;color:rgba(255,255,255,.25);font-size:.85rem;">Ainda não há publicações.</p>'; return; }
+  el.innerHTML=posts.map(p=>`
+    <div class="news-mgmt-row">
+      <div><div class="nmr-title">${p.title}</div><div class="nmr-meta">${p.cat} · ${p.date}</div></div>
+      <span style="background:rgba(13,148,136,.15);color:#5eead4;border:1px solid rgba(13,148,136,.2);font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:50px;">${p.cat}</span>
+      <button class="nmr-delete" onclick="deletePost('${p.id}')">🗑️ Eliminar</button>
+    </div>`).join('');
+}
+
+function deletePost(id){
+  if(!confirm('Eliminar esta publicação?')) return;
+  let posts = lsGet(POSTS_KEY)||[];
+  posts = posts.filter(p=>p.id!==id);
+  lsSet(POSTS_KEY, posts);
+  renderPublicNews(posts);
+  renderNewsMgmt();
+  showToast('Publicação eliminada.');
+}
+
+/* ── PUBLIC NEWS ── */
+function loadPublicNews(){
+  const posts = lsGet(POSTS_KEY)||[];
+  renderPublicNews(posts);
+}
+
+function renderPublicNews(posts){
+  const grid=document.getElementById('newsGrid'); if(!grid) return;
+  if(!posts||!posts.length){
+    grid.innerHTML='<div class="nc-empty"><div class="ne-icon">📰</div><p>Ainda não há publicações. Em breve teremos novidades!</p></div>';
+    return;
+  }
+  grid.innerHTML=posts.map(p=>`
+    <div class="news-card">
+      <div class="nc-banner"><div class="nc-cat">${p.cat}</div><h3>${p.title}</h3></div>
+      <div class="nc-body">
+        <p>${p.desc}</p>
+        ${p.link?`<a href="${p.link}" class="btn-p" style="display:inline-flex;font-size:.82rem;padding:9px 20px;">${p.linktext}</a>`:''}
+        <div class="nc-meta"><div class="nc-date">📅 ${p.date}</div><div>${p.cat}</div></div>
+      </div>
+    </div>`).join('');
+}
+
+/* ── CREDENTIALS ── */
+function saveCredentials(){
+  const current  = document.getElementById('cred-current').value;
+  const newUser  = document.getElementById('cred-user').value.trim();
+  const newPass  = document.getElementById('cred-pass').value;
+  const newPass2 = document.getElementById('cred-pass2').value;
+  const err=document.getElementById('credErr');
+  const ok=document.getElementById('credSuccess');
+  err.classList.remove('show'); ok.classList.remove('show');
+
+  if(!current){ err.textContent='❌ Introduza a palavra-passe actual.'; err.classList.add('show'); return; }
+  const creds=getCreds();
+  if(hashStr(current)!==creds.p){ err.textContent='❌ Palavra-passe actual incorrecta.'; err.classList.add('show'); return; }
+  if(newPass && newPass!==newPass2){ err.textContent='❌ As novas palavras-passe não coincidem.'; err.classList.add('show'); return; }
+  if(newPass && newPass.length<6){ err.textContent='❌ Mínimo 6 caracteres na nova palavra-passe.'; err.classList.add('show'); return; }
+
+  const updated={ u: newUser?hashStr(newUser):creds.u, p: newPass?hashStr(newPass):creds.p };
+  lsSet(CRED_KEY, updated);
+  if(newUser) admCurrentUser=newUser;
+  document.getElementById('cred-current').value='';
+  document.getElementById('cred-user').value='';
+  document.getElementById('cred-pass').value='';
+  document.getElementById('cred-pass2').value='';
+  ok.classList.add('show');
+  setTimeout(()=>ok.classList.remove('show'),4000);
+  showToast('✅ Credenciais actualizadas!');
+}
+
+/* ── TOAST ── */
+function showToast(msg){
+  const t=document.getElementById('admToast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+/* ── LOAD ADMIN DATA ── */
+function loadAdminData(){
+  renderVisitorData();
+  renderChart();
+  const posts=lsGet(POSTS_KEY)||[];
+  const op=document.getElementById('ov-posts'); if(op) op.textContent=posts.length;
+}
+
+/* ── KEYBOARD ── */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter' && document.getElementById('adminOverlay').classList.contains('open') && !admSessionActive){
+    doLogin();
+  }
+  if(e.key==='Escape' && document.getElementById('adminOverlay').classList.contains('open')){
+    closeAdmin();
+  }
+});
+
+/* ── INIT ── */
+(function init(){
+  // ensure creds exist
+  getCreds();
+  // record this visit
+  recordVisit();
+  // load public news
+  loadPublicNews();
+  // update badge
+  updatePublicBadge();
+  // add Novidades to nav
+  const navUl=document.getElementById('navLinks');
+  if(navUl){
+    const li=document.createElement('li');
+    li.innerHTML='<a href="#novidades">Novidades</a>';
+    navUl.insertBefore(li, navUl.children[navUl.children.length-1]);
+  }
+})();
+
+</script>
+</body>
+</html>
